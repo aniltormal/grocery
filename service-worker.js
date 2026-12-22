@@ -1,4 +1,4 @@
-const CACHE_NAME = "grampweb-grocery-v14-gh";
+const CACHE_NAME = "grampweb-grocery-v16-gh";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,9 +10,9 @@ const APP_SHELL = [
   "./manifest.json",
   "./store-manifest.json",
   "./admin-manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon.svg"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,7 +31,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Cache-first for static icons & shared assets, Network-first for HTML/config
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -41,10 +40,12 @@ self.addEventListener("fetch", (event) => {
   const isStaticAsset = /\.(png|svg|css|js)$/i.test(url.pathname) && !url.pathname.endsWith("config.js");
   if (isStaticAsset) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
         const net = fetch(req).then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
           return res;
         }).catch(() => cached);
         return cached || net;
@@ -56,10 +57,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+        }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req, { ignoreSearch: true }))
   );
 });

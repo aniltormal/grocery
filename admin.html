@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style id="gwCoreCss">
 /* =====================================================================
    GrampWeb Grocery — Multi-Tone 60-30-10 Theme Core (v13 GitHub Edition)
@@ -980,10 +980,32 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     );
   }
 
-  function showInstallGuideSheet(appLabel) {
+  async function showInstallGuideSheet(appLabel) {
     const existing = document.getElementById("gwConfirmBackdrop");
     if (existing) existing.remove();
     const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    const isHttps = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    let swReady = false;
+    let iconOk = false;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        swReady = !!(reg && (reg.active || reg.installing || reg.waiting));
+      }
+    } catch (e) {}
+    try {
+      if (isHttps) {
+        const r = await fetch("./icon-192.png", { method: "HEAD" });
+        iconOk = r.ok;
+      }
+    } catch (e) {}
+
+    const diagNote = !isHttps
+      ? "लोकल फाईलवर Chrome अ‍ॅप इन्स्टॉल देत नाही — GitHub Pages / Hostinger HTTPS लिंकवर उघडा."
+      : (!iconOk
+          ? "टीप: सर्व्हरवर icon-192.png व icon-512.png फाईल्स root मध्ये अपलोड असल्याची खात्री करा."
+          : (swReady ? "सर्व्हर व PWA तयार आहे. खालीलप्रमाणे इन्स्टॉल करा:" : "पेज एकदा रिफ्रेश करून खालीलप्रमाणे इन्स्टॉल करा:"));
+
     const backdrop = document.createElement("div");
     backdrop.id = "gwConfirmBackdrop";
     backdrop.className = "gw-confirm-backdrop";
@@ -992,11 +1014,12 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
     const stepsHtml = isIos
       ? "1. तळाच्या <strong>Share</strong> बटनावर टॅप करा.<br />2. खाली स्क्रोल करून <strong>Add to Home Screen</strong> निवडा."
-      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Install app</strong> किंवा <strong>Add to Home screen</strong> वर टॅप करा.<br />3. त्यानंतर <strong>Install</strong> दाबा — अ‍ॅप होम स्क्रीनवर येईल.";
+      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Add to Home screen</strong> वर टॅप करून <strong>Install</strong> निवडा.<br />3. अ‍ॅप आयकॉन थेट तुमच्या होम स्क्रीनवर येईल.";
 
     backdrop.innerHTML = `
       <div class="gw-confirm-sheet">
         <h4>${safe(appLabel || "अ‍ॅप इन्स्टॉल करा")}</h4>
+        <div style="font-size:12px; padding:7px 9px; border-radius:8px; background:var(--info-soft); color:var(--info); font-weight:600; margin-bottom:10px;">${safe(diagNote)}</div>
         <p style="margin-bottom:14px; line-height:1.6;">${stepsHtml}</p>
         <button type="button" id="gwConfCancel" class="btn btn-primary btn-full">समजले</button>
       </div>
@@ -1005,6 +1028,47 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const close = () => backdrop.remove();
     backdrop.querySelector("#gwConfCancel").addEventListener("click", close);
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  }
+
+  function promptReasonDialog({ title, message, reasons, okText, cancelText, danger } = {}) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById("gwConfirmBackdrop");
+      if (existing) existing.remove();
+      const backdrop = document.createElement("div");
+      backdrop.id = "gwConfirmBackdrop";
+      backdrop.className = "gw-confirm-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+      const chips = (reasons || ["माल संपला आहे", "डिलिव्हरी क्षेत्राबाहेर", "दुकान बंद आहे", "किमान ऑर्डर अपूर्ण"]).map((r, i) =>
+        `<button type="button" class="btn btn-outline btn-xs gw-reason-chip" data-r="${safe(r)}" style="${i === 0 ? "border-color:var(--danger); background:var(--danger-soft); color:var(--danger);" : ""}">${safe(r)}</button>`
+      ).join("");
+      backdrop.innerHTML = `
+        <div class="gw-confirm-sheet">
+          <h4>${safe(title || "कारण निवडा")}</h4>
+          <p style="margin-bottom:10px;">${safe(message || "")}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">${chips}</div>
+          <input type="text" id="gwReasonInput" value="${safe((reasons && reasons[0]) || "माल संपला आहे")}" placeholder="किंवा स्वतःचे कारण लिहा..." style="margin-bottom:14px;" />
+          <div class="gw-confirm-actions">
+            <button type="button" id="gwConfCancel" class="btn btn-outline">${safe(cancelText || "नाही, मागे जा")}</button>
+            <button type="button" id="gwConfOk" class="btn ${danger ? "btn-danger" : "btn-primary"}">${safe(okText || "होय, नाकारा")}</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      const inp = backdrop.querySelector("#gwReasonInput");
+      backdrop.querySelectorAll(".gw-reason-chip").forEach((c) => c.addEventListener("click", () => {
+        inp.value = c.dataset.r;
+        backdrop.querySelectorAll(".gw-reason-chip").forEach((b) => {
+          b.style.borderColor = ""; b.style.background = ""; b.style.color = "";
+        });
+        c.style.borderColor = "var(--danger)"; c.style.background = "var(--danger-soft)"; c.style.color = "var(--danger)";
+      }));
+      const finish = (val) => { backdrop.remove(); resolve(val); };
+      backdrop.querySelector("#gwConfCancel").addEventListener("click", () => finish(null));
+      backdrop.querySelector("#gwConfOk").addEventListener("click", () => { haptic(14); finish(inp.value.trim() || "दुकानदाराने ऑर्डर नाकारली"); });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) finish(null); });
+    });
   }
 
   async function triggerInstall(appLabel) {
@@ -1026,7 +1090,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     navigator.serviceWorker.register("./service-worker.js").catch(() => {});
   }
 
-  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
+  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, promptReason: promptReasonDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
 })();
 
   </script>
@@ -1270,9 +1334,25 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         updateThemeRowVisual();
       }
 
-      // Instant Toggle Handlers
+      // Confirmed Toggle Handlers (Prevents accidental lockout!)
+      const toggleLabels = {
+        chkShopAccess: ["दुकान मालक पॅनल", "सुरू", "बंद"],
+        chkCustAccess: ["ग्राहक ऑनलाईन स्टोअर", "सुरू", "बंद"],
+        chkPrimaryLock: ["प्राथमिक माहिती लॉक", "सुरू", "अनलॉक"]
+      };
       ["chkShopAccess", "chkCustAccess", "chkPrimaryLock"].forEach((id) => {
-        document.getElementById(id).addEventListener("change", () => {
+        const chk = document.getElementById(id);
+        chk.addEventListener("change", async () => {
+          const [name, onTxt, offTxt] = toggleLabels[id];
+          const nextState = chk.checked;
+          const ok = await GW_UI.confirm({
+            title: `${name} ${nextState ? onTxt : offTxt} करा`,
+            message: `${name} खरोखर ${nextState ? onTxt : offTxt} करायचे का?`,
+            cancelText: "नाही",
+            okText: `होय, ${nextState ? onTxt : offTxt} करा`,
+            danger: !nextState && id !== "chkPrimaryLock"
+          });
+          if (!ok) { chk.checked = !nextState; updateAccessRowVisuals(); return; }
           saveSA({
             shopAccessEnabled: document.getElementById("chkShopAccess").checked,
             customerStoreEnabled: document.getElementById("chkCustAccess").checked,
@@ -1334,18 +1414,27 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         document.getElementById("themeSwitchRow").className = "switch-row " + (on ? "active-on" : "active-off");
       }
 
-      document.getElementById("chkAllowThemeSwitch").addEventListener("change", () => {
-        saveSA({ allowShopThemeSwitch: document.getElementById("chkAllowThemeSwitch").checked });
+      document.getElementById("chkAllowThemeSwitch").addEventListener("change", async () => {
+        const chk = document.getElementById("chkAllowThemeSwitch");
+        const nextVal = chk.checked;
+        const ok = await GW_UI.confirm({
+          title: nextVal ? "थीम निवड सुरू करा" : "थीम निवड लॉक करा",
+          message: nextVal ? "दुकानदार व ग्राहकांना थीम बटण दाखवायचे का?" : "दुकानदार व ग्राहकांसाठी थीम बटण लपवायचे का?",
+          cancelText: "नाही",
+          okText: nextVal ? "होय, सुरू करा" : "होय, लॉक करा",
+          danger: !nextVal
+        });
+        if (!ok) { chk.checked = !nextVal; updateThemeRowVisual(); return; }
+        saveSA({ allowShopThemeSwitch: nextVal });
         updateThemeRowVisual();
-        showToast(document.getElementById("chkAllowThemeSwitch").checked
-          ? "थीम निवड सुरू झाली."
-          : "थीम लॉक झाली.", "info");
+        showToast(nextVal ? "थीम निवड सुरू झाली." : "थीम लॉक झाली.", "info");
       });
 
       document.getElementById("btnForceLight").addEventListener("click", () => { applyTheme("light"); showToast("लाईट मोड लागू.", "info"); });
       document.getElementById("btnForceDark").addEventListener("click", () => { applyTheme("dark"); showToast("डार्क मोड लागू.", "info"); });
 
-      function extendValidity(days) {
+      async function extendValidity(days) {
+        if (!(await GW_UI.confirm({ title: "वैधता वाढवा", message: `सेवा वैधता तारीख ${days} दिवसांनी वाढवायची का?`, cancelText: "नाही", okText: "होय, वाढवा" }))) return;
         const inp = document.getElementById("saPlanValidInput");
         const base = inp.value ? new Date(inp.value + "T00:00:00") : new Date();
         base.setDate(base.getDate() + days);
@@ -1356,7 +1445,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       document.getElementById("btnExtend30").addEventListener("click", () => extendValidity(30));
       document.getElementById("btnExtend365").addEventListener("click", () => extendValidity(365));
 
-      document.getElementById("btnSaveAccessControl").addEventListener("click", () => {
+      document.getElementById("btnSaveAccessControl").addEventListener("click", async () => {
+        if (!(await GW_UI.confirm({ title: "अ‍ॅक्सेस सेव्ह करा", message: "अ‍ॅक्सेस नियंत्रणातील बदल सेव्ह करायचे का?", cancelText: "नाही", okText: "होय, सेव्ह करा" }))) return;
         saveSA({
           shopAccessEnabled: document.getElementById("chkShopAccess").checked,
           customerStoreEnabled: document.getElementById("chkCustAccess").checked,
@@ -1370,7 +1460,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         showToast("अ‍ॅक्सेस सेव्ह झाले.", "success");
       });
 
-      document.getElementById("saPrimarySetupForm").addEventListener("submit", (e) => {
+      document.getElementById("saPrimarySetupForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const mobile = document.getElementById("saShopMobile").value.trim();
         if (!/^[6-9]\d{9}$/.test(mobile)) { showToast("अचूक १० अंकी मोबाईल नंबर टाका.", "error"); return; }
@@ -1380,6 +1470,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         if (bType === "GST" && gstin && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin)) {
           showToast("अचूक १५ अंकी GSTIN नंबर टाका.", "error"); return;
         }
+
+        if (!(await GW_UI.confirm({ title: "प्राथमिक सेटअप सेव्ह करा", message: "दुकानाची अधिकृत प्राथमिक माहिती सेव्ह करायची का?", cancelText: "नाही", okText: "होय, सेव्ह करा" }))) return;
 
         saveShop({
           shopName: document.getElementById("saShopName").value.trim(),

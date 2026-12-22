@@ -148,7 +148,8 @@ const SYNC_KEY_MAP = {
   gw_s5_expenses: "expenses",
   gw_s5_sales: "sales",
   gw_s5_stock_logs: "stock_logs",
-  gw_s5_online_orders: "online_orders"
+  gw_s5_online_orders: "online_orders",
+  gw_s5_cash_closings: "cash_closings"
 };
 
 async function syncKeyToCloud(storageKey, rawJsonString) {

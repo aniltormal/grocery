@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style id="gwCoreCss">
 /* =====================================================================
    GrampWeb Grocery — Multi-Tone 60-30-10 Theme Core (v13 GitHub Edition)
@@ -788,6 +788,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
               <button type="button" class="btn btn-primary btn-sm" data-view="pos"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg> नवीन बिल</button>
               <button type="button" class="btn btn-outline btn-sm" data-view="orders"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> ऑर्डर्स <span id="dashQuickOrderCount" class="order-badge-dot hidden">0</span></button>
               <button type="button" class="btn btn-outline btn-sm" data-view="purchases"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="14" height="11" rx="1.5"/><path d="M15 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg> खरेदी</button>
+              <button type="button" class="btn btn-outline btn-sm" id="dashQuickClosing">गल्ला ताळेबंद</button>
               <button type="button" class="btn btn-outline btn-sm" id="dashQuickAddProduct">+ माल</button>
             </div>
           </div>
@@ -860,6 +861,15 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
               <div id="expiringCountVal" class="ck-val" style="color:var(--accent);">0 वस्तू</div>
               <div class="ck-sub">३० दिवस अलर्ट</div>
             </div>
+          </div>
+
+          <!-- NEW ONLINE ORDERS APPROVAL CARD (Accept / Reject directly on Dashboard!) -->
+          <div id="dashPendingOrdersCard" class="bento-card hidden" style="margin-bottom:10px; border:1.5px solid var(--info-border); background:var(--info-soft);">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h3 class="card-title" style="color:var(--info);">नवीन ऑनलाईन ऑर्डर्स (मंजुरीसाठी प्रलंबित)</h3>
+              <button type="button" class="btn btn-outline btn-xs" data-view="orders">सर्व ऑर्डर्स पहा</button>
+            </div>
+            <div id="dashPendingOrdersList" class="stack-list"></div>
           </div>
 
           <div class="bento-grid">
@@ -1298,7 +1308,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
                 <option value="FY">चालू आर्थिक वर्ष</option>
                 <option value="ALL">एकूण सर्व</option>
               </select>
-              <button type="button" id="btnShareReportWa" class="btn btn-wa btn-sm"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/></svg> WhatsApp बिल</button>
+              <button type="button" id="btnExportReportJpg" class="btn btn-info-soft btn-sm"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> JPG</button>
+              <button type="button" id="btnExportReportPdf" class="btn btn-primary btn-sm"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg> PDF</button>
+              <button type="button" id="btnShareReportWa" class="btn btn-wa btn-sm"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/></svg> WhatsApp</button>
             </div>
           </div>
 
@@ -1307,6 +1319,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
             <button type="button" class="sub-tab-btn" data-reptab="gst"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg> GST अहवाल</button>
             <button type="button" class="sub-tab-btn" data-reptab="stock"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11L12 2z"/><path d="M12 11l9-4.5M12 11v11M12 11L3 6.5"/></svg> स्टॉक व उधारी</button>
             <button type="button" class="sub-tab-btn" data-reptab="exp"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h6"/><circle cx="16.5" cy="12" r="1"/></svg> खर्च</button>
+            <button type="button" class="sub-tab-btn" data-reptab="closing"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> गल्ला ताळेबंद</button>
           </div>
 
           <!-- Report Tab 1: Sales & P&L -->
@@ -1421,6 +1434,56 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
               <div id="repExpBreakdownList" class="stack-list"></div>
             </div>
           </div>
+
+          <!-- Report Tab 5: Day-End Cash Closing (दिवसअखेर गल्ला ताळेबंद) -->
+          <div id="reptab-closing" class="hidden">
+            <div class="bento-grid">
+              <div class="bento-card col-6">
+                <div class="card-header">
+                  <h3 class="card-title">दिवसअखेर गल्ला ताळेबंद</h3>
+                  <input type="date" id="closingDateInput" style="width:auto; padding:5px 8px; font-size:13px;" />
+                </div>
+
+                <div class="form-group">
+                  <label for="closingOpeningInput">सुरुवातीची गल्ला शिल्लक (Opening Cash ₹)</label>
+                  <input type="number" id="closingOpeningInput" min="0" step="1" value="0" />
+                </div>
+
+                <div class="bill-totals-box" style="margin-bottom:10px;">
+                  <div class="tot-line"><span>+ आजची रोकड विक्री</span><strong id="clCashSalesVal" style="color:var(--primary);">₹ 0.00</strong></div>
+                  <div class="tot-line"><span>+ आजची रोकड उधारी वसुली</span><strong id="clCashRecVal" style="color:var(--primary);">₹ 0.00</strong></div>
+                  <div class="tot-line"><span>− आजचा रोकड दुकान खर्च</span><strong id="clCashExpVal" style="color:var(--danger);">₹ 0.00</strong></div>
+                  <div class="tot-line"><span>− आजची रोकड माल खरेदी</span><strong id="clCashPurVal" style="color:var(--danger);">₹ 0.00</strong></div>
+                  <div class="tot-line grand"><span>गल्ल्यात अपेक्षित रोकड</span><span id="clExpectedVal">₹ 0.00</span></div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="closingCountedInput">प्रत्यक्ष मोजलेली रोकड (₹) *</label>
+                    <input type="number" id="closingCountedInput" min="0" step="1" placeholder="गल्ल्यातील रोख रक्कम" />
+                  </div>
+                  <div class="form-group">
+                    <label>तफावत (फरक)</label>
+                    <div id="clDiffBox" style="padding:8px 10px; border-radius:8px; background:var(--bg-subtle); font-weight:700; font-size:14px; text-align:center;">₹ 0.00</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="closingNoteInput">टीप (ऐच्छिक)</label>
+                  <input type="text" id="closingNoteInput" placeholder="उदा. सर्व हिशोब अचूक जुळला" />
+                </div>
+
+                <button type="button" id="btnSaveCashClosing" class="btn btn-primary btn-full">गल्ला ताळेबंद सेव्ह करा</button>
+              </div>
+
+              <div class="bento-card col-6">
+                <div class="card-header">
+                  <h3 class="card-title">मागील गल्ला ताळेबंद इतिहास</h3>
+                </div>
+                <div id="closingHistoryList" class="stack-list"></div>
+              </div>
+            </div>
+          </div>
         </section>
 
 
@@ -1432,6 +1495,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
               
             </div>
             <div class="quick-actions">
+              <button type="button" id="btnToggleOrderBell" class="btn btn-info-soft btn-sm">बेल अलर्ट: सुरू</button>
+              <button type="button" id="btnTestOrderBell" class="btn btn-outline btn-sm">आवाज तपासा</button>
               <a href="./index.html" class="btn btn-primary btn-sm">स्टोअर पहा</a>
               <button type="button" id="btnShareStoreLinkWa" class="btn btn-wa btn-sm"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/></svg> लिंक पाठवा</button>
             </div>
@@ -1977,7 +2042,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         <div id="ledgerSummaryBar" class="list-row" style="margin-bottom:10px; background:var(--primary-soft); border-color:var(--primary-border);"></div>
         <div id="ledgerEntriesList" class="stack-list"></div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <button type="button" id="btnLedgerExportJpg" class="btn btn-info-soft btn-sm">JPG</button>
+        <button type="button" id="btnLedgerExportPdf" class="btn btn-primary btn-sm">PDF</button>
         <button type="button" id="btnLedgerWhatsApp" class="btn btn-wa btn-sm hidden"><svg class="ico-svg" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/></svg> WhatsApp</button>
         <button type="button" class="btn btn-outline btn-sm" data-close-modal="ledgerModal">बंद करा</button>
       </div>
@@ -2266,6 +2333,77 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     </div>
   </div>
 
+
+  <!-- =========================================================
+       MODAL 11: ACCEPT / PARTIAL ACCEPT ONLINE ORDER
+       ========================================================= -->
+  <div id="acceptOrderModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="accOrdTitle">ऑर्डर स्वीकारा</h3>
+        <button type="button" class="modal-close" data-close-modal="acceptOrderModal"><svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="accOrdIdInput" />
+        <div id="accOrdMetaBox" style="font-size:13px; color:var(--text-muted); margin-bottom:9px;"></div>
+        <div style="font-size:12.5px; font-weight:700; margin-bottom:6px; color:var(--info);">
+          उपलब्ध वस्तू टिक ठेवा — एखादी वस्तू संपलेली असल्यास अनटिक करून आंशिक ऑर्डर स्वीकारा:
+        </div>
+        <div id="accOrdItemsList" class="stack-list" style="max-height:38vh; overflow-y:auto; margin-bottom:10px;"></div>
+        <div class="bill-totals-box" style="margin-bottom:0;">
+          <div class="tot-line"><span>निवडलेल्या वस्तू</span><strong id="accOrdCountVal">0</strong></div>
+          <div class="tot-line"><span>वस्तू रक्कम + डिलिव्हरी</span><strong id="accOrdSubVal">₹ 0.00</strong></div>
+          <div class="tot-line grand"><span>सुधारित एकूण रक्कम</span><span id="accOrdGrandVal">₹ 0.00</span></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="acceptOrderModal">बंद करा</button>
+        <button type="button" id="btnConfirmAcceptOrder" class="btn btn-primary">ऑर्डर स्वीकारा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 12: ASSIGN DELIVERY BOY ON "OUT FOR DELIVERY"
+       ========================================================= -->
+  <div id="deliveryBoyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:430px;">
+      <div class="modal-header">
+        <h3 id="delBoyModalTitle">डिलिव्हरीवर पाठवा</h3>
+        <button type="button" class="modal-close" data-close-modal="deliveryBoyModal"><svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <form id="deliveryBoyForm">
+        <div class="modal-body">
+          <input type="hidden" id="delOrdIdInput" />
+          <div id="delQuickStaffChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+          <div class="form-group">
+            <label for="delBoyNameInput">डिलिव्हरी बॉयचे नाव *</label>
+            <input type="text" id="delBoyNameInput" placeholder="उदा. सुरेश शिंदे" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="delBoyMobileInput">डिलिव्हरी बॉय मोबाईल (१० अंकी) *</label>
+              <input type="tel" id="delBoyMobileInput" maxlength="10" placeholder="9822009988" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="delEtaSelect">अंदाजित वेळ</label>
+              <select id="delEtaSelect">
+                <option value="15">१५ मिनिटे</option>
+                <option value="20" selected>२० मिनिटे</option>
+                <option value="30">३० मिनिटे</option>
+                <option value="45">४५ मिनिटे</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="deliveryBoyModal">बंद करा</button>
+          <button type="submit" class="btn btn-primary">डिलिव्हरीवर पाठवा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="./config.js"></script>
   <script id="gwAppUiJs">
 /* =====================================================================
@@ -2335,6 +2473,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
     whatsappBrand: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/>',
+    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>',
+    fileImg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    filePdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/>',
     flash: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
   };
 
@@ -2606,10 +2748,32 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     );
   }
 
-  function showInstallGuideSheet(appLabel) {
+  async function showInstallGuideSheet(appLabel) {
     const existing = document.getElementById("gwConfirmBackdrop");
     if (existing) existing.remove();
     const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    const isHttps = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    let swReady = false;
+    let iconOk = false;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        swReady = !!(reg && (reg.active || reg.installing || reg.waiting));
+      }
+    } catch (e) {}
+    try {
+      if (isHttps) {
+        const r = await fetch("./icon-192.png", { method: "HEAD" });
+        iconOk = r.ok;
+      }
+    } catch (e) {}
+
+    const diagNote = !isHttps
+      ? "लोकल फाईलवर Chrome अ‍ॅप इन्स्टॉल देत नाही — GitHub Pages / Hostinger HTTPS लिंकवर उघडा."
+      : (!iconOk
+          ? "टीप: सर्व्हरवर icon-192.png व icon-512.png फाईल्स root मध्ये अपलोड असल्याची खात्री करा."
+          : (swReady ? "सर्व्हर व PWA तयार आहे. खालीलप्रमाणे इन्स्टॉल करा:" : "पेज एकदा रिफ्रेश करून खालीलप्रमाणे इन्स्टॉल करा:"));
+
     const backdrop = document.createElement("div");
     backdrop.id = "gwConfirmBackdrop";
     backdrop.className = "gw-confirm-backdrop";
@@ -2618,11 +2782,12 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
     const stepsHtml = isIos
       ? "1. तळाच्या <strong>Share</strong> बटनावर टॅप करा.<br />2. खाली स्क्रोल करून <strong>Add to Home Screen</strong> निवडा."
-      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Install app</strong> किंवा <strong>Add to Home screen</strong> वर टॅप करा.<br />3. त्यानंतर <strong>Install</strong> दाबा — अ‍ॅप होम स्क्रीनवर येईल.";
+      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Add to Home screen</strong> वर टॅप करून <strong>Install</strong> निवडा.<br />3. अ‍ॅप आयकॉन थेट तुमच्या होम स्क्रीनवर येईल.";
 
     backdrop.innerHTML = `
       <div class="gw-confirm-sheet">
         <h4>${safe(appLabel || "अ‍ॅप इन्स्टॉल करा")}</h4>
+        <div style="font-size:12px; padding:7px 9px; border-radius:8px; background:var(--info-soft); color:var(--info); font-weight:600; margin-bottom:10px;">${safe(diagNote)}</div>
         <p style="margin-bottom:14px; line-height:1.6;">${stepsHtml}</p>
         <button type="button" id="gwConfCancel" class="btn btn-primary btn-full">समजले</button>
       </div>
@@ -2631,6 +2796,47 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const close = () => backdrop.remove();
     backdrop.querySelector("#gwConfCancel").addEventListener("click", close);
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  }
+
+  function promptReasonDialog({ title, message, reasons, okText, cancelText, danger } = {}) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById("gwConfirmBackdrop");
+      if (existing) existing.remove();
+      const backdrop = document.createElement("div");
+      backdrop.id = "gwConfirmBackdrop";
+      backdrop.className = "gw-confirm-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+      const chips = (reasons || ["माल संपला आहे", "डिलिव्हरी क्षेत्राबाहेर", "दुकान बंद आहे", "किमान ऑर्डर अपूर्ण"]).map((r, i) =>
+        `<button type="button" class="btn btn-outline btn-xs gw-reason-chip" data-r="${safe(r)}" style="${i === 0 ? "border-color:var(--danger); background:var(--danger-soft); color:var(--danger);" : ""}">${safe(r)}</button>`
+      ).join("");
+      backdrop.innerHTML = `
+        <div class="gw-confirm-sheet">
+          <h4>${safe(title || "कारण निवडा")}</h4>
+          <p style="margin-bottom:10px;">${safe(message || "")}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">${chips}</div>
+          <input type="text" id="gwReasonInput" value="${safe((reasons && reasons[0]) || "माल संपला आहे")}" placeholder="किंवा स्वतःचे कारण लिहा..." style="margin-bottom:14px;" />
+          <div class="gw-confirm-actions">
+            <button type="button" id="gwConfCancel" class="btn btn-outline">${safe(cancelText || "नाही, मागे जा")}</button>
+            <button type="button" id="gwConfOk" class="btn ${danger ? "btn-danger" : "btn-primary"}">${safe(okText || "होय, नाकारा")}</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      const inp = backdrop.querySelector("#gwReasonInput");
+      backdrop.querySelectorAll(".gw-reason-chip").forEach((c) => c.addEventListener("click", () => {
+        inp.value = c.dataset.r;
+        backdrop.querySelectorAll(".gw-reason-chip").forEach((b) => {
+          b.style.borderColor = ""; b.style.background = ""; b.style.color = "";
+        });
+        c.style.borderColor = "var(--danger)"; c.style.background = "var(--danger-soft)"; c.style.color = "var(--danger)";
+      }));
+      const finish = (val) => { backdrop.remove(); resolve(val); };
+      backdrop.querySelector("#gwConfCancel").addEventListener("click", () => finish(null));
+      backdrop.querySelector("#gwConfOk").addEventListener("click", () => { haptic(14); finish(inp.value.trim() || "दुकानदाराने ऑर्डर नाकारली"); });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) finish(null); });
+    });
   }
 
   async function triggerInstall(appLabel) {
@@ -2652,7 +2858,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     navigator.serviceWorker.register("./service-worker.js").catch(() => {});
   }
 
-  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
+  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, promptReason: promptReasonDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
 })();
 
   </script>
@@ -2691,7 +2897,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         SALES: "gw_s5_sales",
         STOCK_LOGS: "gw_s5_stock_logs",
         HOLD_BILLS: "gw_s5_hold_bills",
-        ONLINE_ORDERS: "gw_s5_online_orders"
+        ONLINE_ORDERS: "gw_s5_online_orders",
+        CASH_CLOSINGS: "gw_s5_cash_closings",
+        BELL_MUTED: "gw_s5_bell_muted",
+        LAST_DEL_BOY: "gw_s5_last_del_boy"
       };
 
       function addDaysStr(days) {
@@ -2947,6 +3156,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       ];
       const getOnlineOrders = () => loadJson(KEYS.ONLINE_ORDERS, DEFAULT_ONLINE_ORDERS);
       const saveOnlineOrders = (l) => safeStore.set(KEYS.ONLINE_ORDERS, JSON.stringify(l));
+      const getCashClosings = () => loadJson(KEYS.CASH_CLOSINGS, []);
+      const saveCashClosings = (l) => safeStore.set(KEYS.CASH_CLOSINGS, JSON.stringify(l));
       const getSales = () => loadJson(KEYS.SALES, DEFAULT_SALES);
       const saveSales = (l) => safeStore.set(KEYS.SALES, JSON.stringify(l));
       const getStockLogs = () => loadJson(KEYS.STOCK_LOGS, DEFAULT_STOCK_LOGS);
@@ -3680,7 +3891,25 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           closeMobileMenu();
           appShell.classList.add("hidden");
           loginView.classList.remove("hidden");
-          document.getElementById("loginShopTitle").textContent = getShop().shopName;
+            // Always-Ready PWA Install Handler (Topbar + Sidebar)
+        function syncShopInstallButtons() {
+          const hide = GW_UI.isStandalonePwaMode();
+          ["btnInstallShopApp", "btnSidebarInstallApp"].forEach((id) => {
+            const b = document.getElementById(id);
+            if (b) b.classList.toggle("hidden", hide);
+          });
+        }
+        syncShopInstallButtons();
+        window.addEventListener("gw-app-installed", () => { syncShopInstallButtons(); showToast("दुकान अ‍ॅप इन्स्टॉल झाले.", "success"); });
+        ["btnInstallShopApp", "btnSidebarInstallApp"].forEach((id) => {
+          const b = document.getElementById(id);
+          if (b) b.addEventListener("click", async () => {
+            const res = await GW_UI.triggerInstall("दुकान मॅनेजर अ‍ॅप इन्स्टॉल करा");
+            if (res === "ACCEPTED") { syncShopInstallButtons(); showToast("अ‍ॅप इन्स्टॉल झाले.", "success"); }
+            else if (res === "ALREADY_INSTALLED") showToast("अ‍ॅप आधीच इन्स्टॉल आहे.", "info");
+          });
+        });
+      document.getElementById("loginShopTitle").textContent = getShop().shopName;
         }
       });
 
@@ -3772,9 +4001,36 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           switchView("products"); switchProductTab("stock");
           document.getElementById("smProductSelect").value = b.dataset.id; updateStockHint();
         }));
+
+        // Render Pending New Online Orders directly on Dashboard with Accept / Reject!
+        const pendingOrds = getOnlineOrders().filter((o) => o.status === "NEW");
+        const pendCard = document.getElementById("dashPendingOrdersCard");
+        const pendList = document.getElementById("dashPendingOrdersList");
+        if (pendCard && pendList) {
+          pendCard.classList.toggle("hidden", pendingOrds.length === 0);
+          pendList.innerHTML = pendingOrds.slice(0, 4).map((o) => `
+            <div class="list-row" style="background:var(--bg-card); flex-wrap:wrap; gap:8px;">
+              <div style="flex:1; min-width:170px;">
+                <strong>${escapeHtml(o.orderNo)} • ${escapeHtml(o.customerName)} (${formatINRShort(o.grandTotal)})</strong>
+                <small>${(o.items || []).length} वस्तू • ${escapeHtml(o.address || "-")} • ${escapeHtml(o.timeStr || "")}</small>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-xs dash-ord-accept" data-id="${o.id}">ऑर्डर स्वीकारा</button>
+                <button type="button" class="btn btn-danger-soft btn-xs dash-ord-reject" data-id="${o.id}">ऑर्डर नाकारा</button>
+              </div>
+            </div>
+          `).join("");
+
+          pendList.querySelectorAll(".dash-ord-accept").forEach((b) => b.addEventListener("click", () => acceptOnlineOrder(b.dataset.id, true)));
+          pendList.querySelectorAll(".dash-ord-reject").forEach((b) => b.addEventListener("click", () => rejectOnlineOrder(b.dataset.id, true)));
+        }
       }
 
       document.getElementById("btnViewAllSales").addEventListener("click", () => { switchView("pos"); switchPosTab("history"); });
+      document.getElementById("dashQuickClosing").addEventListener("click", () => {
+        switchView("reports");
+        switchReportTab("closing");
+      });
       document.getElementById("dashQuickAddProduct").addEventListener("click", () => {
         if (getSession()?.role !== "owner") { showToast("फक्त दुकान मालक माल जोडू शकतात.", "error"); return; }
         openProductModal(null);
@@ -4144,8 +4400,11 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       document.getElementById("posDiscountInput").addEventListener("input", renderCart);
       document.getElementById("posBillTypeSelect").addEventListener("change", renderCart);
       document.getElementById("posGstModeSelect").addEventListener("change", renderCart);
-      document.getElementById("btnClearCart").addEventListener("click", () => {
+      document.getElementById("btnClearCart").addEventListener("click", async () => {
+        if (!cart.length) return;
+        if (!(await GW_UI.confirm({ title: "कार्ट रिकामा करा", message: `कार्टमधील सर्व ${cart.length} वस्तू काढायच्या का?`, cancelText: "नाही", okText: "होय, रिकामा करा", danger: true }))) return;
         cart = []; document.getElementById("posDiscountInput").value = "0"; renderPosCatalog(); renderCart();
+        document.getElementById("posCheckoutModal").classList.add("hidden");
       });
 
       function updatePaymentHelpers(grandTotal) {
@@ -4183,7 +4442,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         updatePaymentHelpers(calculateBillTotals().grandTotal);
       }));
 
-      document.getElementById("btnCompleteBill").addEventListener("click", () => {
+      document.getElementById("btnCompleteBill").addEventListener("click", async () => {
         if (!cart.length) { showToast("आधी किमान १ वस्तू कार्टमध्ये जोडा.", "error"); return; }
         const totals = calculateBillTotals();
         const shop = getShop();
@@ -4221,6 +4480,15 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           const p = products.find((x) => x.id === item.productId);
           if (!p || Number(p.stock) < item.qty) { showToast(`"${item.name}" साठी स्टॉक कमी आहे!`, "error"); return; }
         }
+
+        const modeMr = { CASH: "रोकड", UPI: "UPI", CREDIT: "उधारी", SPLIT: "विभागून" }[selectedPayMode] || selectedPayMode;
+        const okBill = await GW_UI.confirm({
+          title: "बिल पक्के करा",
+          message: `ग्राहक: ${customerName} • वस्तू: ${cart.length} • रक्कम: ${formatINR(totals.grandTotal)} (${modeMr}). बिल तयार करायचे का?`,
+          cancelText: "नाही, तपासा",
+          okText: "होय, बिल पक्के करा"
+        });
+        if (!okBill) return;
 
         const nextNum = Number(shop.lastInvoiceNo || 1000) + 1;
         const invoiceNo = `${shop.invoicePrefix || "INV"}-${nextNum}`;
@@ -4916,8 +5184,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         if (activeReceiptSale) PrinterEngine.directPrint(activeReceiptSale);
       });
 
-      document.getElementById("btnMarkReceiptPaid").addEventListener("click", () => {
+      document.getElementById("btnMarkReceiptPaid").addEventListener("click", async () => {
         if (!activeReceiptSale) return;
+        if (!(await GW_UI.confirm({ title: "पेमेंट जमा करा", message: `बिल ${activeReceiptSale.invoiceNo} चे ${formatINR(activeReceiptSale.grandTotal)} पेमेंट मिळाले आहे का?`, cancelText: "नाही", okText: "होय, जमा करा" }))) return;
         const sales = getSales();
         const si = sales.findIndex((x) => x.id === activeReceiptSale.id);
         if (si >= 0) {
@@ -5435,7 +5704,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         }).join("");
       }
       document.getElementById("smProductSelect").addEventListener("change", updateStockHint);
-      document.getElementById("stockMoveForm").addEventListener("submit", (e) => {
+      document.getElementById("stockMoveForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const pid = document.getElementById("smProductSelect").value;
         const type = document.getElementById("smTypeSelect").value;
@@ -5443,6 +5712,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const note = document.getElementById("smNoteInput").value.trim();
         const products = getProducts(); const i = products.findIndex((p) => p.id === pid);
         if (i < 0 || qty <= 0) return;
+        const tMr = { IN: "जमा (+)", OUT: "वजा (-)", DAMAGED: "खराब / नुकसान (-)", ADJUST: "अचूक सेट" }[type] || type;
+        if (!(await GW_UI.confirm({ title: "स्टॉक अपडेट करा", message: `"${products[i].name}" साठी ${qty} ${products[i].unit} (${tMr}) नोंदवायचे का?`, cancelText: "नाही", okText: "होय, अपडेट करा", danger: type === "DAMAGED" || type === "OUT" }))) return;
         const old = Number(products[i].stock); let next = old, delta = 0;
         if (type === "IN") { next = round2(old + qty); delta = qty; }
         else if (type === "OUT" || type === "DAMAGED") { if (qty > old) { showToast("स्टॉक कमी आहे!", "error"); return; } next = round2(old - qty); delta = -qty; }
@@ -5463,8 +5734,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           const cnt = products.filter((p) => p.categoryId === c.id).length;
           return `<div class="list-row"><div><strong>${escapeHtml(c.name)}</strong><small>${cnt} प्रॉडक्ट्स</small></div>${isOwner ? `<button type="button" class="btn btn-danger-soft btn-xs del-cat-btn" data-id="${c.id}" data-cnt="${cnt}">काढा</button>` : ""}</div>`;
         }).join("");
-        document.querySelectorAll(".del-cat-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".del-cat-btn").forEach((b) => b.addEventListener("click", async () => {
           if (Number(b.dataset.cnt) > 0) { showToast("या कॅटेगरीत प्रॉडक्ट्स आहेत.", "error"); return; }
+          if (!(await GW_UI.confirm({ title: "कॅटेगरी काढा", message: "ही कॅटेगरी कायमची काढायची का?", cancelText: "नाही", okText: "होय, काढा", danger: true }))) return;
           saveCategories(getCategories().filter((c) => c.id !== b.dataset.id));
           updateTabBadges(); renderCategoryChips(); renderCategoriesTab();
         }));
@@ -5547,7 +5819,17 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
             </div>
           </div>
         `).join("");
-        wrap.querySelectorAll(".toggle-stf").forEach((b) => b.addEventListener("click", () => {
+        wrap.querySelectorAll(".toggle-stf").forEach((b) => b.addEventListener("click", async () => {
+          const stf = getStaff().find((x) => x.id === b.dataset.id);
+          if (!stf) return;
+          const ok = await GW_UI.confirm({
+            title: stf.active ? "कर्मचारी अ‍ॅक्सेस बंद करा" : "कर्मचारी अ‍ॅक्सेस सुरू करा",
+            message: `${stf.name} यांचा अ‍ॅक्सेस ${stf.active ? "बंद" : "सुरू"} करायचा का?`,
+            cancelText: "नाही",
+            okText: stf.active ? "होय, बंद करा" : "होय, सुरू करा",
+            danger: stf.active
+          });
+          if (!ok) return;
           saveStaff(getStaff().map((x) => x.id === b.dataset.id ? { ...x, active: !x.active } : x)); renderStaffList();
         }));
       }
@@ -5622,7 +5904,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         renderStaffList(); showToast("कर्मचारी जोडला.", "success");
       });
 
-      document.getElementById("settingsForm").addEventListener("submit", (e) => {
+      document.getElementById("settingsForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const mobile = document.getElementById("shopMobile").value.trim();
         if (!/^[6-9]\d{9}$/.test(mobile)) { showToast("अचूक १० अंकी मोबाईल टाका.", "error"); return; }
@@ -5681,6 +5963,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           payload.gstin = existingShop.gstin;
           payload.invoicePrefix = existingShop.invoicePrefix;
         }
+        if (!(await GW_UI.confirm({ title: "सेटिंग्ज सेव्ह करा", message: "दुकानातील बदल सेव्ह करायचे का?", cancelText: "नाही", okText: "होय, सेव्ह करा" }))) return;
         saveShop(payload);
         updateHeader();
         showToast("सेटिंग्ज सेव्ह झाल्या.", "success");
@@ -5870,7 +6153,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         document.getElementById("paymentActionModal").classList.remove("hidden");
       }
 
-      document.getElementById("paymentActionForm").addEventListener("submit", (e) => {
+      document.getElementById("paymentActionForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const kind = document.getElementById("payActionKind").value;
         const entityId = document.getElementById("payActionEntityId").value;
@@ -5878,6 +6161,17 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const mode = document.getElementById("payActionMode").value;
         const note = document.getElementById("payActionNote").value.trim();
         if (amount <= 0) { showToast("अचूक रक्कम टाका.", "error"); return; }
+        const entObj = kind === "CUSTOMER" ? getCustomers().find((x) => x.id === entityId) : getSuppliers().find((x) => x.id === entityId);
+        const entName = entObj ? entObj.name : "";
+        const okPay = await GW_UI.confirm({
+          title: kind === "CUSTOMER" ? "उधारी वसुली पक्की करा" : "व्यापारी पेमेंट पक्के करा",
+          message: kind === "CUSTOMER"
+            ? `${entName} यांच्याकडून ${formatINRShort(amount)} (${mode === "UPI" ? "UPI" : "रोकड"}) जमा नोंदवायचे का?`
+            : `${entName} यांना ${formatINRShort(amount)} (${mode === "UPI" ? "UPI" : "रोकड"}) पेमेंट नोंदवायचे का?`,
+          cancelText: "नाही",
+          okText: "होय, नोंद पक्की करा"
+        });
+        if (!okPay) return;
 
         const timeStr = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" });
         if (kind === "CUSTOMER") {
@@ -5917,7 +6211,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         }
       });
 
+      let activeLedgerCtx = null;
       function openLedgerModal(kind, entityId) {
+        activeLedgerCtx = { kind, entityId };
         const isCust = kind === "CUSTOMER";
         const entity = isCust ? getCustomers().find((x) => x.id === entityId) : getSuppliers().find((x) => x.id === entityId);
         if (!entity) return;
@@ -6221,7 +6517,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         document.getElementById("purGrandTotalVal").textContent = formatINR(grand);
       }
 
-      document.getElementById("btnSavePurchaseBill").addEventListener("click", () => {
+      document.getElementById("btnSavePurchaseBill").addEventListener("click", async () => {
         if (!purDraftItems.length) { showToast("किमान १ माल खरेदी बिलात जोडा.", "error"); return; }
         const supplierId = document.getElementById("purSupplierSelect").value;
         const supplier = getSuppliers().find((s) => s.id === supplierId);
@@ -6240,6 +6536,14 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           paidAmount = Math.min(grandTotal, Math.max(0, round2(Number(document.getElementById("purPaidNowInput").value) || 0)));
           dueAmount = round2(grandTotal - paidAmount);
         }
+
+        const okPur = await GW_UI.confirm({
+          title: "खरेदी बिल सेव्ह करा",
+          message: `${supplier ? supplier.name : "व्यापारी"} यांचे ${formatINR(grandTotal)} चे खरेदी बिल सेव्ह करून स्टॉक वाढवायचा का?`,
+          cancelText: "नाही",
+          okText: "होय, सेव्ह करा"
+        });
+        if (!okPur) return;
 
         const timeStr = new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" });
         const purRecord = {
@@ -6343,7 +6647,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       }
 
       document.getElementById("expFilterCategory").addEventListener("change", renderExpenseList);
-      document.getElementById("expenseForm").addEventListener("submit", (e) => {
+      document.getElementById("expenseForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const category = document.getElementById("expCategoryInput").value;
         const amount = round2(Number(document.getElementById("expAmountInput").value) || 0);
@@ -6351,6 +6655,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const dateISO = document.getElementById("expDateInput").value || todayISO();
         const note = document.getElementById("expNoteInput").value.trim();
         if (amount <= 0) { showToast("अचूक रक्कम टाका.", "error"); return; }
+        if (!(await GW_UI.confirm({ title: "खर्च नोंदवा", message: `${category} साठी ${formatINRShort(amount)} (${mode === "UPI" ? "UPI" : "रोकड"}) खर्च सेव्ह करायचा का?`, cancelText: "नाही", okText: "होय, सेव्ह करा" }))) return;
 
         const list = getExpenses();
         list.unshift({ id: "exp_" + Date.now(), category, amount, mode, dateISO, note, by: getSession()?.name || "मालक" });
@@ -6367,7 +6672,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
 
       function switchReportTab(tab) {
         activeReportTab = tab;
-        ["pnl", "gst", "stock", "exp"].forEach((t) => document.getElementById("reptab-" + t).classList.toggle("hidden", t !== tab));
+        ["pnl", "gst", "stock", "exp", "closing"].forEach((t) => document.getElementById("reptab-" + t).classList.toggle("hidden", t !== tab));
+        if (tab === "closing") renderCashClosingTab();
         document.querySelectorAll("[data-reptab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-reptab") === tab));
       }
       document.querySelectorAll("[data-reptab]").forEach((b) => b.addEventListener("click", () => switchReportTab(b.getAttribute("data-reptab"))));
@@ -6597,8 +6903,9 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       });
 
       // 3. Hold Bills System (थांबवलेली बिले)
-      function holdCurrentCart() {
+      async function holdCurrentCart() {
         if (!cart.length) { showToast("कार्ट रिकामा आहे.", "error"); return; }
+        if (!(await GW_UI.confirm({ title: "बिल थांबवा", message: `हे ${cart.length} वस्तूंचे बिल तात्पुरते थांबवायचे (Hold) का?`, cancelText: "नाही", okText: "होय, थांबवा" }))) return;
         const holds = getHoldBills();
         const totals = calculateBillTotals();
         holds.unshift({
@@ -6649,7 +6956,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           showToast("बिल पुन्हा सुरू झाले.", "success");
         }));
 
-        wrap.querySelectorAll(".hold-del-btn").forEach((b) => b.addEventListener("click", () => {
+        wrap.querySelectorAll(".hold-del-btn").forEach((b) => b.addEventListener("click", async () => {
+          if (!(await GW_UI.confirm({ title: "थांबवलेले बिल काढा", message: "हे थांबवलेले बिल काढून टाकायचे का?", cancelText: "नाही", okText: "होय, काढा", danger: true }))) return;
           saveHoldBills(getHoldBills().filter((x) => x.id !== b.dataset.id));
           document.getElementById("btnOpenHoldBills").click();
           updatePosFloatingBar();
@@ -6726,22 +7034,201 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         }
       });
 
-      // 5. Online Customer Orders Module (Payment Pending Stamp + ETA + Live 4-Step Tracking!)
-      function buildOrderTrackerHtml(status) {
-        if (status === "CANCELLED") {
+      // 5. Online Customer Orders Module (Accept / Reject + Universal Confirmations + Live Tracking!)
+      function buildOrderTrackerHtml(o) {
+        if (o.status === "REJECTED") {
+          return `<div style="text-align:center; padding:6px 8px; border-radius:8px; background:var(--danger-soft); color:var(--danger); font-size:12px; font-weight:700; margin:6px 0;">ऑर्डर नाकारली${o.rejectReason ? " • कारण: " + escapeHtml(o.rejectReason) : ""}</div>`;
+        }
+        if (o.status === "CANCELLED") {
           return `<div style="text-align:center; padding:5px; border-radius:7px; background:var(--danger-soft); color:var(--danger); font-size:12px; font-weight:700; margin:6px 0;">ऑर्डर रद्द केली</div>`;
         }
         const steps = [
-          { key: "NEW", label: "मिळाली", ico: "1" },
+          { key: "ACCEPTED", label: "स्वीकारली", ico: "1" },
           { key: "PACKING", label: "पॅकिंग", ico: "2" },
           { key: "OUT", label: "रवाना", ico: "3" },
           { key: "DONE", label: "पूर्ण", ico: "4" }
         ];
-        const idx = Math.max(0, steps.findIndex((st) => st.key === status));
+        const idx = o.status === "NEW" ? -1 : steps.findIndex((st) => st.key === o.status);
         return `<div class="order-tracker-steps">${steps.map((st, i) => {
-          const cls = i < idx ? "done" : (i === idx ? (status === "DONE" ? "done" : "current") : "");
-          return `<div class="ot-step ${cls}"><div class="ot-dot">${i < idx || (i === idx && status === "DONE") ? GW_UI.icon("check", 12) : st.ico}</div><span>${st.label}</span></div>`;
+          const cls = i < idx ? "done" : (i === idx ? (o.status === "DONE" ? "done" : "current") : "");
+          return `<div class="ot-step ${cls}"><div class="ot-dot">${i < idx || (i === idx && o.status === "DONE") ? GW_UI.icon("check", 12) : st.ico}</div><span>${st.label}</span></div>`;
         }).join("")}</div>`;
+      }
+
+      let acceptOrderRefreshDash = false;
+
+      function sendOrderStatusWhatsApp(ord) {
+        if (!ord) return;
+        const shop = getShop();
+        const waPhone = formatWaPhone(ord.customerMobile);
+        const stLines = {
+          ACCEPTED: `तुमची ऑर्डर *${ord.orderNo}* स्वीकारली आहे. अंदाजित वेळ: ~${ord.etaMinutes || 25} मिनिटे (${ord.estimatedDeliveryAt || ""}).`,
+          PACKING: `तुमच्या ऑर्डर *${ord.orderNo}* चे पॅकिंग सुरू झाले आहे.`,
+          OUT: `तुमची ऑर्डर *${ord.orderNo}* डिलिव्हरीसाठी रवाना झाली आहे!${ord.deliveryBoyName ? `\nडिलिव्हरी प्रतिनिधी: *${ord.deliveryBoyName}* (${ord.deliveryBoyMobile || ""})` : ""}\nअंदाजित वेळ: ~${ord.etaMinutes || 20} मिनिटे (${ord.estimatedDeliveryAt || ""}).`,
+          DONE: `तुमची ऑर्डर *${ord.orderNo}* घरपोच पूर्ण झाली आहे. खरेदीबद्दल धन्यवाद!`,
+          REJECTED: `क्षमस्व, तुमची ऑर्डर *${ord.orderNo}* सध्या पूर्ण करता येणार नाही.${ord.rejectReason ? `\nकारण: ${ord.rejectReason}` : ""}`,
+          CANCELLED: `तुमची ऑर्डर *${ord.orderNo}* रद्द करण्यात आली आहे.`
+        };
+        const lines = [
+          `नमस्कार *${ord.customerName}*,`,
+          `*${shop.shopName}* कडून ऑर्डर अपडेट:`,
+          "",
+          stLines[ord.status] || `ऑर्डर ${ord.orderNo} स्थिती: ${ord.status}`
+        ];
+        if (ord.removedItems && ord.removedItems.length) {
+          lines.push(`उपलब्ध नसल्याने वगळलेल्या वस्तू: ${ord.removedItems.map((r) => r.name).join(", ")}`);
+        }
+        if (ord.status !== "REJECTED" && ord.status !== "CANCELLED") {
+          lines.push(`एकूण रक्कम: *${formatINR(ord.grandTotal)}* (${(ord.paymentStatus || "PENDING") === "PAID" ? "जमा" : "पेमेंट प्रलंबित"})`);
+        }
+        lines.push("");
+        lines.push(`_${BILL_CREDIT_LINE}_`);
+        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+      }
+
+      async function offerOrderStatusWhatsApp(ord, titleText) {
+        if (!ord || !ord.customerMobile) return;
+        const go = await GW_UI.confirm({
+          title: titleText || "ग्राहकाला WhatsApp कळवा",
+          message: `${ord.customerName} (${ord.customerMobile}) यांना WhatsApp वर ऑर्डर अपडेट पाठवायचा का?`,
+          cancelText: "नंतर",
+          okText: "होय, WhatsApp पाठवा"
+        });
+        if (go) sendOrderStatusWhatsApp(ord);
+      }
+
+      function recalcAcceptOrderPreview() {
+        const ordId = document.getElementById("accOrdIdInput").value;
+        const ord = getOnlineOrders().find((x) => x.id === ordId);
+        if (!ord) return;
+        const shop = getShop();
+        const chks = Array.from(document.querySelectorAll(".acc-item-chk"));
+        let sub = 0, cnt = 0;
+        chks.forEach((c) => {
+          if (c.checked) {
+            cnt++;
+            const idx = Number(c.dataset.idx);
+            const it = ord.items[idx];
+            if (it) sub = round2(sub + Number(it.lineTotal || (it.qty * it.rate)));
+          }
+        });
+        const freeAbove = Number(shop.freeDeliveryAbove != null ? shop.freeDeliveryAbove : 499);
+        const baseFee = Number(shop.deliveryFee != null ? shop.deliveryFee : 20);
+        const delFee = (sub === 0 || (freeAbove > 0 && sub >= freeAbove)) ? 0 : baseFee;
+        const grand = round2(sub + delFee);
+        document.getElementById("accOrdCountVal").textContent = `${cnt} / ${(ord.items || []).length}`;
+        document.getElementById("accOrdSubVal").textContent = `${formatINRShort(sub)} + ${delFee ? "₹" + delFee : "मोफत"}`;
+        document.getElementById("accOrdGrandVal").textContent = formatINR(grand);
+        document.getElementById("btnConfirmAcceptOrder").disabled = cnt === 0;
+      }
+
+      function acceptOnlineOrder(ordId, refreshDash) {
+        const ord = getOnlineOrders().find((x) => x.id === ordId);
+        if (!ord) return;
+        acceptOrderRefreshDash = !!refreshDash;
+        const products = getProducts();
+        document.getElementById("accOrdIdInput").value = ord.id;
+        document.getElementById("accOrdTitle").textContent = `ऑर्डर ${ord.orderNo} स्वीकारा`;
+        document.getElementById("accOrdMetaBox").textContent = `ग्राहक: ${ord.customerName} (${ord.customerMobile}) • ${ord.address || ""}`;
+
+        const wrap = document.getElementById("accOrdItemsList");
+        wrap.innerHTML = (ord.items || []).map((it, idx) => {
+          const p = products.find((x) => x.id === it.productId);
+          const curStock = p ? Number(p.stock) : 999;
+          const isShort = curStock < Number(it.qty);
+          return `
+            <label class="list-row" style="cursor:pointer; margin:0; ${isShort ? "border-color:var(--danger); background:var(--danger-soft);" : ""}">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <input type="checkbox" class="acc-item-chk" data-idx="${idx}" ${curStock > 0 ? "checked" : ""} style="width:18px; height:18px; flex-shrink:0;" />
+                <div style="min-width:0;">
+                  <strong>${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})</strong>
+                  <small>${p ? `दुकानात स्टॉक: ${p.stock} ${escapeHtml(p.unit)}` : "उपलब्ध"}${isShort ? " • स्टॉक कमी!" : ""}</small>
+                </div>
+              </div>
+              <strong>${formatINRShort(it.lineTotal || (it.qty * it.rate))}</strong>
+            </label>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll(".acc-item-chk").forEach((c) => c.addEventListener("change", recalcAcceptOrderPreview));
+        recalcAcceptOrderPreview();
+        document.getElementById("acceptOrderModal").classList.remove("hidden");
+      }
+
+      document.getElementById("btnConfirmAcceptOrder").addEventListener("click", async () => {
+        const ordId = document.getElementById("accOrdIdInput").value;
+        const list = getOnlineOrders();
+        const i = list.findIndex((x) => x.id === ordId);
+        if (i < 0) return;
+        const ord = list[i];
+        const kept = [], removed = [];
+        document.querySelectorAll(".acc-item-chk").forEach((c) => {
+          const it = ord.items[Number(c.dataset.idx)];
+          if (!it) return;
+          if (c.checked) kept.push(it);
+          else removed.push(it);
+        });
+        if (!kept.length) { showToast("किमान १ वस्तू निवडा किंवा ऑर्डर नाकारा.", "error"); return; }
+
+        const shop = getShop();
+        const newSub = round2(kept.reduce((s, it) => s + Number(it.lineTotal || (it.qty * it.rate)), 0));
+        const freeAbove = Number(shop.freeDeliveryAbove != null ? shop.freeDeliveryAbove : 499);
+        const baseFee = Number(shop.deliveryFee != null ? shop.deliveryFee : 20);
+        const newDel = (freeAbove > 0 && newSub >= freeAbove) ? 0 : baseFee;
+        const newGrand = round2(newSub + newDel);
+
+        const partialTxt = removed.length
+          ? `आंशिक ऑर्डर (${kept.length} वस्तू ठेवल्या, ${removed.length} वगळल्या) • सुधारित रक्कम ${formatINR(newGrand)}. स्वीकारायची का?`
+          : `${ord.customerName} यांची पूर्ण ऑर्डर (${formatINR(newGrand)}) स्वीकारायची का?`;
+
+        const ok = await GW_UI.confirm({
+          title: removed.length ? `आंशिक ऑर्डर ${ord.orderNo} स्वीकारा` : `ऑर्डर ${ord.orderNo} स्वीकारा`,
+          message: partialTxt,
+          cancelText: "नाही",
+          okText: "होय, स्वीकारा"
+        });
+        if (!ok) return;
+
+        list[i].items = kept;
+        list[i].removedItems = removed;
+        list[i].subtotal = newSub;
+        list[i].deliveryFee = newDel;
+        list[i].grandTotal = newGrand;
+        list[i].status = "ACCEPTED";
+        if (!Array.isArray(list[i].statusHistory)) list[i].statusHistory = [];
+        list[i].statusHistory.push({ status: "ACCEPTED", time: new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }) });
+        saveOnlineOrders(list);
+
+        document.getElementById("acceptOrderModal").classList.add("hidden");
+        if (acceptOrderRefreshDash) renderDashboard();
+        if (!views.orders.classList.contains("hidden")) renderOrdersModule();
+        showToast(removed.length ? `आंशिक ऑर्डर ${ord.orderNo} स्वीकारली.` : `ऑर्डर ${ord.orderNo} स्वीकारली.`, "success");
+        await offerOrderStatusWhatsApp(list[i], "ऑर्डर स्वीकारली — ग्राहकाला कळवा");
+      });
+
+      async function rejectOnlineOrder(ordId, refreshDash) {
+        const list = getOnlineOrders();
+        const i = list.findIndex((x) => x.id === ordId);
+        if (i < 0) return;
+        const ord = list[i];
+        const reason = await GW_UI.promptReason({
+          title: `ऑर्डर ${ord.orderNo} नाकारा`,
+          message: `${ord.customerName} यांची ऑर्डर नाकारण्याचे कारण निवडा (हे ग्राहकाला दिसेल):`,
+          reasons: ["माल संपला आहे", "डिलिव्हरी क्षेत्राबाहेर", "दुकान बंद आहे", "किमान ऑर्डर अपूर्ण"],
+          cancelText: "नाही, ठेवा",
+          okText: "होय, ऑर्डर नाकारा",
+          danger: true
+        });
+        if (!reason) return;
+        list[i].status = "REJECTED";
+        list[i].rejectReason = reason;
+        if (!Array.isArray(list[i].statusHistory)) list[i].statusHistory = [];
+        list[i].statusHistory.push({ status: "REJECTED", time: new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }) });
+        saveOnlineOrders(list);
+        if (refreshDash) renderDashboard();
+        if (!views.orders.classList.contains("hidden")) renderOrdersModule();
+        showToast(`ऑर्डर ${ord.orderNo} नाकारली.`, "info");
+        await offerOrderStatusWhatsApp(list[i], "ऑर्डर नाकारली — ग्राहकाला कळवा");
       }
 
       function renderOrdersModule() {
@@ -6749,7 +7236,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const orders = getOnlineOrders();
         const newCnt = orders.filter((o) => o.status === "NEW").length;
         const pendingPaySum = orders
-          .filter((o) => o.status !== "CANCELLED" && (o.paymentStatus || "PENDING") === "PENDING")
+          .filter((o) => o.status !== "CANCELLED" && o.status !== "REJECTED" && (o.paymentStatus || "PENDING") === "PENDING")
           .reduce((sum, o) => sum + Number(o.grandTotal || 0), 0);
 
         document.getElementById("ordKpiNew").textContent = newCnt;
@@ -6763,10 +7250,12 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         }
 
         const stMap = {
-          NEW: ["नवीन ऑर्डर", "pill-blue"],
+          NEW: ["नवीन (मंजुरी बाकी)", "pill-blue"],
+          ACCEPTED: ["स्वीकारली", "pill-green"],
           PACKING: ["पॅकिंग सुरू", "pill-amber"],
           OUT: ["डिलिव्हरीवर", "pill-amber"],
           DONE: ["पूर्ण (Delivered)", "pill-green"],
+          REJECTED: ["नाकारली", "pill-red"],
           CANCELLED: ["रद्द", "pill-red"]
         };
 
@@ -6774,20 +7263,21 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           const [stLabel, stCls] = stMap[o.status] || [o.status, "pill-gray"];
           const payStatus = o.paymentStatus || "PENDING";
           const isPending = payStatus === "PENDING";
+          const isClosed = o.status === "CANCELLED" || o.status === "REJECTED";
           const mapUrl = (o.lat && o.lng) ? `https://maps.google.com/?q=${o.lat},${o.lng}` : (o.mapLink || "");
           const itemsSummary = (o.items || []).map((it) => `${it.name} (${it.qty} ${it.unit})`).join(", ");
           const etaMins = Number(o.etaMinutes || 25);
           const etaClock = o.estimatedDeliveryAt || calcEtaClockStr(etaMins);
 
           const nextStepMap = {
-            NEW: { next: "PACKING", label: "पॅकिंग सुरू करा" },
+            ACCEPTED: { next: "PACKING", label: "पॅकिंग सुरू करा" },
             PACKING: { next: "OUT", label: "डिलिव्हरीवर पाठवा" },
             OUT: { next: "DONE", label: "घरपोच पूर्ण करा" }
           };
           const nextBtn = nextStepMap[o.status];
 
           return `
-            <div class="bento-card" style="padding:12px; ${isPending && o.status !== "CANCELLED" ? "border-color:#fca5a5;" : ""}">
+            <div class="bento-card" style="padding:12px; ${o.status === "NEW" ? "border-color:var(--info);" : (isPending && !isClosed ? "border-color:#fca5a5;" : "")}">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
                 <div>
                   <strong style="font-size:15.5px;">${escapeHtml(o.orderNo)} • ${escapeHtml(o.customerName)}</strong>
@@ -6795,7 +7285,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
                 </div>
                 <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
                   <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
-                    <span class="${isPending ? "pending-stamp-badge" : "paid-stamp-badge"}">${isPending ? "पेमेंट प्रलंबित" : "पेमेंट जमा"}</span>
+                    ${!isClosed ? `<span class="${isPending ? "pending-stamp-badge" : "paid-stamp-badge"}">${isPending ? "पेमेंट प्रलंबित" : "पेमेंट जमा"}</span>` : ""}
                     <span class="pill ${stCls}">${stLabel}</span>
                   </div>
                   <div style="font-size:16px; font-weight:700; color:var(--primary);">${formatINRShort(o.grandTotal)}</div>
@@ -6803,11 +7293,11 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
               </div>
 
               <!-- Estimated Delivery Time Banner -->
-              ${o.status !== "DONE" && o.status !== "CANCELLED" ? `
+              ${o.status !== "DONE" && !isClosed ? `
                 <div class="eta-pill-banner">
                   <span>अंदाजित वेळ: ~${etaMins} मिनिटांत (${escapeHtml(etaClock)} पर्यंत)</span>
                   <div style="display:flex; align-items:center; gap:5px;">
-                    <select class="ord-eta-sel" data-id="${o.id}" style="width:auto; padding:3px 7px; font-size:11.5px; font-weight:700;">
+                    <select class="ord-eta-sel" data-id="${o.id}" data-prev="${etaMins}" style="width:auto; padding:3px 7px; font-size:11.5px; font-weight:700;">
                       <option value="15" ${etaMins === 15 ? "selected" : ""}>१५ मि.</option>
                       <option value="25" ${etaMins === 25 ? "selected" : ""}>२५ मि.</option>
                       <option value="35" ${etaMins === 35 ? "selected" : ""}>३५ मि.</option>
@@ -6818,39 +7308,64 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
                 </div>
               ` : ""}
 
-              <!-- Live 4-Step Order Tracker -->
-              ${buildOrderTrackerHtml(o.status)}
+              <!-- Live Order Tracker -->
+              ${buildOrderTrackerHtml(o)}
 
               <div style="font-size:12.5px; background:var(--bg-page); padding:7px 9px; border-radius:8px; border:1px solid var(--border); margin-bottom:8px;">
                 <strong>माल (${(o.items || []).length}):</strong> ${escapeHtml(itemsSummary)}<br />
-                <strong>पत्ता:</strong> ${escapeHtml(o.address || "-")}${o.landmark ? ` (खूण: ${escapeHtml(o.landmark)})` : ""}${o.deliveryNote ? `<br /><strong>ग्राहक सूचना:</strong> ${escapeHtml(o.deliveryNote)}` : ""}<br />
+                ${o.removedItems && o.removedItems.length ? `<div style="color:var(--danger); font-weight:600; margin-bottom:2px;">वगळलेल्या वस्तू (संपलेल्या): ${o.removedItems.map((r) => escapeHtml(r.name)).join(", ")}</div>` : ""}
+                <strong>पत्ता:</strong> ${escapeHtml(o.address || "-")}${o.landmark ? ` (खूण: ${escapeHtml(o.landmark)})` : ""}${o.deliveryNote ? `<br /><strong>ग्राहक सूचना:</strong> ${escapeHtml(o.deliveryNote)}` : ""}${o.deliveryBoyName ? `<br /><span style="color:var(--info); font-weight:700;">डिलिव्हरी प्रतिनिधी: ${escapeHtml(o.deliveryBoyName)} (${escapeHtml(o.deliveryBoyMobile || "-")})</span>` : ""}<br />
                 <strong>पेमेंट:</strong> ${o.paymentMode === "UPI" ? "UPI" : "रोकड"}${o.deliveryFee > 0 ? ` • डिलिव्हरी ₹${o.deliveryFee}` : " • मोफत डिलिव्हरी"}
                 ${o.lat && o.lng ? `<br /><span style="color:var(--primary-dark); font-weight:600;">GPS: ${Number(o.lat).toFixed(5)}, ${Number(o.lng).toFixed(5)}</span>` : ""}
               </div>
 
               <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                ${nextBtn ? `<button type="button" class="btn btn-primary btn-xs ord-next-step-btn" data-id="${o.id}" data-next="${nextBtn.next}">${nextBtn.label}</button>` : ""}
-                <button type="button" class="btn ${isPending ? "btn-wa" : "btn-outline"} btn-xs ord-toggle-pay-btn" data-id="${o.id}">
-                  ${isPending ? "पेमेंट मिळाले" : "पेंडिंग करा"}
-                </button>
-                ${o.status !== "CANCELLED" ? `<button type="button" class="btn btn-outline btn-xs ord-to-pos-btn" data-id="${o.id}">POS बिल बनवा</button>` : ""}
+                ${o.status === "NEW" ? `
+                  <button type="button" class="btn btn-primary btn-xs ord-accept-btn" data-id="${o.id}">ऑर्डर स्वीकारा</button>
+                  <button type="button" class="btn btn-danger-soft btn-xs ord-reject-btn" data-id="${o.id}">ऑर्डर नाकारा</button>
+                ` : ""}
+                ${nextBtn ? `<button type="button" class="btn btn-primary btn-xs ord-next-step-btn" data-id="${o.id}" data-next="${nextBtn.next}" data-label="${nextBtn.label}">${nextBtn.label}</button>` : ""}
+                ${!isClosed ? `<button type="button" class="btn ${isPending ? "btn-wa" : "btn-outline"} btn-xs ord-toggle-pay-btn" data-id="${o.id}">${isPending ? "पेमेंट मिळाले" : "पेंडिंग करा"}</button>` : ""}
+                ${!isClosed && o.status !== "NEW" ? `<button type="button" class="btn btn-outline btn-xs ord-to-pos-btn" data-id="${o.id}">POS बिल बनवा</button>` : ""}
                 ${mapUrl ? `<a href="${escapeHtml(mapUrl)}" target="_blank" class="btn btn-info-soft btn-xs">मॅप पहा</a>` : ""}
-                <select class="ord-status-sel" data-id="${o.id}" style="width:auto; padding:4px 7px; font-size:12px; font-weight:600;">
-                  <option value="NEW" ${o.status === "NEW" ? "selected" : ""}>नवीन</option>
-                  <option value="PACKING" ${o.status === "PACKING" ? "selected" : ""}>पॅकिंग</option>
-                  <option value="OUT" ${o.status === "OUT" ? "selected" : ""}>डिलिव्हरीवर</option>
-                  <option value="DONE" ${o.status === "DONE" ? "selected" : ""}>पूर्ण</option>
-                  <option value="CANCELLED" ${o.status === "CANCELLED" ? "selected" : ""}>रद्द</option>
-                </select>
+                <button type="button" class="btn btn-wa btn-xs ord-wa-update-btn" data-id="${o.id}">${GW_UI.icon("whatsapp", 13)} अपडेट</button>
+                ${!isClosed ? `
+                  <select class="ord-status-sel" data-id="${o.id}" data-prev="${o.status}" style="width:auto; padding:4px 7px; font-size:12px; font-weight:600;">
+                    <option value="NEW" ${o.status === "NEW" ? "selected" : ""}>नवीन</option>
+                    <option value="ACCEPTED" ${o.status === "ACCEPTED" ? "selected" : ""}>स्वीकारली</option>
+                    <option value="PACKING" ${o.status === "PACKING" ? "selected" : ""}>पॅकिंग</option>
+                    <option value="OUT" ${o.status === "OUT" ? "selected" : ""}>डिलिव्हरीवर</option>
+                    <option value="DONE" ${o.status === "DONE" ? "selected" : ""}>पूर्ण</option>
+                    <option value="REJECTED" ${o.status === "REJECTED" ? "selected" : ""}>नाकारली</option>
+                    <option value="CANCELLED" ${o.status === "CANCELLED" ? "selected" : ""}>रद्द</option>
+                  </select>
+                ` : ""}
               </div>
             </div>
           `;
         }).join("");
 
-        function updateOrderStatus(ordId, newStatus) {
+        async function updateOrderStatusWithConfirm(ordId, newStatus, labelOverride) {
+          if (newStatus === "REJECTED") { await rejectOnlineOrder(ordId, false); return false; }
+          if (newStatus === "OUT") { openDeliveryBoyModal(ordId); return false; }
           const list = getOnlineOrders();
           const i = list.findIndex((x) => x.id === ordId);
-          if (i < 0) return;
+          if (i < 0) return false;
+          const ord = list[i];
+          const labelMap = {
+            NEW: "नवीन", ACCEPTED: "स्वीकारली", PACKING: "पॅकिंग सुरू करा",
+            OUT: "डिलिव्हरीवर पाठवा", DONE: "घरपोच पूर्ण करा", CANCELLED: "ऑर्डर रद्द करा"
+          };
+          const actLabel = labelOverride || labelMap[newStatus] || newStatus;
+          const ok = await GW_UI.confirm({
+            title: `${ord.orderNo} — ${actLabel}`,
+            message: `${ord.customerName} यांच्या ऑर्डरची स्थिती "${actLabel}" करायची का?`,
+            cancelText: "नाही",
+            okText: `होय, ${actLabel}`,
+            danger: newStatus === "CANCELLED"
+          });
+          if (!ok) return false;
+
           list[i].status = newStatus;
           if (!Array.isArray(list[i].statusHistory)) list[i].statusHistory = [];
           list[i].statusHistory.push({
@@ -6860,40 +7375,84 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           saveOnlineOrders(list);
           renderOrdersModule();
           showToast("स्थिती अपडेट झाली.", "success");
+          return true;
         }
 
-        wrap.querySelectorAll(".ord-next-step-btn").forEach((b) => b.addEventListener("click", () => updateOrderStatus(b.dataset.id, b.dataset.next)));
-        wrap.querySelectorAll(".ord-status-sel").forEach((sel) => sel.addEventListener("change", () => updateOrderStatus(sel.dataset.id, sel.value)));
+        wrap.querySelectorAll(".ord-wa-update-btn").forEach((b) => b.addEventListener("click", () => {
+          const o = getOnlineOrders().find((x) => x.id === b.dataset.id);
+          if (o) sendOrderStatusWhatsApp(o);
+        }));
+        wrap.querySelectorAll(".ord-accept-btn").forEach((b) => b.addEventListener("click", () => acceptOnlineOrder(b.dataset.id, false)));
+        wrap.querySelectorAll(".ord-reject-btn").forEach((b) => b.addEventListener("click", () => rejectOnlineOrder(b.dataset.id, false)));
+        wrap.querySelectorAll(".ord-next-step-btn").forEach((b) => b.addEventListener("click", () => updateOrderStatusWithConfirm(b.dataset.id, b.dataset.next, b.dataset.label)));
 
-        wrap.querySelectorAll(".ord-eta-sel").forEach((sel) => sel.addEventListener("change", () => {
+        wrap.querySelectorAll(".ord-status-sel").forEach((sel) => sel.addEventListener("change", async () => {
+          const prev = sel.dataset.prev;
+          const nextVal = sel.value;
+          if (nextVal === "REJECTED") {
+            sel.value = prev;
+            await rejectOnlineOrder(sel.dataset.id, false);
+            return;
+          }
+          const ok = await updateOrderStatusWithConfirm(sel.dataset.id, nextVal);
+          if (!ok) sel.value = prev;
+        }));
+
+        wrap.querySelectorAll(".ord-eta-sel").forEach((sel) => sel.addEventListener("change", async () => {
+          const prev = sel.dataset.prev;
+          const mins = Number(sel.value) || 25;
+          const ok = await GW_UI.confirm({
+            title: "अंदाजित वेळ बदला",
+            message: `डिलिव्हरीची अंदाजित वेळ ~${mins} मिनिटे सेट करायची का?`,
+            cancelText: "नाही",
+            okText: "होय, बदला"
+          });
+          if (!ok) { sel.value = prev; return; }
           const list = getOnlineOrders();
           const i = list.findIndex((x) => x.id === sel.dataset.id);
           if (i >= 0) {
-            const mins = Number(sel.value) || 25;
             list[i].etaMinutes = mins;
             list[i].estimatedDeliveryAt = calcEtaClockStr(mins);
             saveOnlineOrders(list);
             renderOrdersModule();
-            showToast(`अंदाजित डिलिव्हरी वेळ ~${mins} मिनिटे सेट केली!`, "info");
+            showToast(`अंदाजित वेळ ~${mins} मिनिटे सेट केली.`, "info");
           }
         }));
 
-        wrap.querySelectorAll(".ord-toggle-pay-btn").forEach((b) => b.addEventListener("click", () => {
+        wrap.querySelectorAll(".ord-toggle-pay-btn").forEach((b) => b.addEventListener("click", async () => {
           const list = getOnlineOrders();
           const i = list.findIndex((x) => x.id === b.dataset.id);
-          if (i >= 0) {
-            const nextPay = (list[i].paymentStatus || "PENDING") === "PENDING" ? "PAID" : "PENDING";
-            list[i].paymentStatus = nextPay;
-            saveOnlineOrders(list);
-            renderOrdersModule();
-            showToast(nextPay === "PAID" ? "पेमेंट जमा नोंदवले." : "पेमेंट प्रलंबित केले.", nextPay === "PAID" ? "success" : "info");
-          }
+          if (i < 0) return;
+          const ord = list[i];
+          const nextPay = (ord.paymentStatus || "PENDING") === "PENDING" ? "PAID" : "PENDING";
+          const ok = await GW_UI.confirm({
+            title: nextPay === "PAID" ? "पेमेंट जमा नोंदवा" : "पेमेंट प्रलंबित करा",
+            message: nextPay === "PAID"
+              ? `${ord.customerName} यांच्याकडून ${formatINRShort(ord.grandTotal)} पेमेंट मिळाले आहे का?`
+              : `${ord.orderNo} चे पेमेंट पुन्हा प्रलंबित (PENDING) करायचे का?`,
+            cancelText: "नाही",
+            okText: nextPay === "PAID" ? "होय, जमा करा" : "होय, पेंडिंग करा",
+            danger: nextPay === "PENDING"
+          });
+          if (!ok) return;
+          list[i].paymentStatus = nextPay;
+          if (list[i].linkedBill) list[i].linkedBill.paymentStatus = nextPay;
+          saveOnlineOrders(list);
+          renderOrdersModule();
+          showToast(nextPay === "PAID" ? "पेमेंट जमा नोंदवले." : "पेमेंट प्रलंबित केले.", nextPay === "PAID" ? "success" : "info");
         }));
 
         wrap.querySelectorAll(".ord-to-pos-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             const ord = getOnlineOrders().find((x) => x.id === btn.dataset.id);
             if (!ord) return;
+            const ok = await GW_UI.confirm({
+              title: `POS बिल तयार करा (${ord.orderNo})`,
+              message: `${ord.customerName} यांच्या ${(ord.items || []).length} वस्तू POS बिलात लोड करायच्या का?`,
+              cancelText: "नाही",
+              okText: "होय, POS मध्ये घ्या"
+            });
+            if (!ok) return;
             const products = getProducts();
             cart = [];
             (ord.items || []).forEach((it) => {
@@ -6910,8 +7469,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
             });
             const allOrds = getOnlineOrders();
             const oi = allOrds.findIndex((x) => x.id === ord.id);
-            if (oi >= 0 && allOrds[oi].status === "NEW") { allOrds[oi].status = "PACKING"; saveOnlineOrders(allOrds); }
-
+            if (oi >= 0 && (allOrds[oi].status === "NEW" || allOrds[oi].status === "ACCEPTED")) {
+              allOrds[oi].status = "PACKING";
+              saveOnlineOrders(allOrds);
+            }
             activeLinkedOrderId = ord.id;
             switchView("pos");
             switchPosTab("billing");
@@ -6921,7 +7482,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
             renderPosCatalog();
             renderCart();
             openPosCheckoutPopup(2);
-            showToast(`ऑर्डर ${ord.orderNo} POS बिलात लोड झाली (${(ord.paymentStatus || "PENDING") === "PENDING" ? "PAYMENT PENDING स्टॅम्पसह" : "PAID"})!`, "success");
+            showToast(`ऑर्डर ${ord.orderNo} POS बिलात लोड झाली.`, "success");
           });
         });
       }
@@ -7406,24 +7967,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const cloud = window.GW_CLOUD;
         if (!cloud) return;
 
-        // Always-Ready PWA Install Handler (Topbar + Sidebar)
-        function syncShopInstallButtons() {
-          const hide = GW_UI.isStandalonePwaMode();
-          ["btnInstallShopApp", "btnSidebarInstallApp"].forEach((id) => {
-            const b = document.getElementById(id);
-            if (b) b.classList.toggle("hidden", hide);
-          });
-        }
-        syncShopInstallButtons();
-        window.addEventListener("gw-app-installed", () => { syncShopInstallButtons(); showToast("दुकान अ‍ॅप इन्स्टॉल झाले.", "success"); });
-        ["btnInstallShopApp", "btnSidebarInstallApp"].forEach((id) => {
-          const b = document.getElementById(id);
-          if (b) b.addEventListener("click", async () => {
-            const res = await GW_UI.triggerInstall("दुकान मॅनेजर अ‍ॅप इन्स्टॉल करा");
-            if (res === "ACCEPTED") { syncShopInstallButtons(); showToast("अ‍ॅप इन्स्टॉल झाले.", "success"); }
-            else if (res === "ALREADY_INSTALLED") showToast("अ‍ॅप आधीच इन्स्टॉल आहे.", "info");
-          });
-        });
+
 
         // Show Chrome-First Login Banner if inside WebView or Installed PWA while logged out
         const chromeNotice = document.getElementById("shopChromeNotice");
@@ -7447,14 +7991,16 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
             [
               KEYS.SUPER_ADMIN, KEYS.SHOP, KEYS.STAFF, KEYS.CATEGORIES, KEYS.PRODUCTS,
               KEYS.CUSTOMERS, KEYS.CUST_LEDGER, KEYS.SUPPLIERS, KEYS.SUP_LEDGER,
-              KEYS.PURCHASES, KEYS.EXPENSES, KEYS.SALES, KEYS.STOCK_LOGS, KEYS.ONLINE_ORDERS
+              KEYS.PURCHASES, KEYS.EXPENSES, KEYS.SALES, KEYS.STOCK_LOGS, KEYS.ONLINE_ORDERS, KEYS.CASH_CLOSINGS
             ],
-            () => {
+            (changedKey) => {
               initPaletteAndSuperAdmin();
+              if (changedKey === KEYS.ONLINE_ORDERS) checkIncomingOrdersBell();
               if (!appShell.classList.contains("hidden")) {
                 if (!views.dashboard.classList.contains("hidden")) renderDashboard();
                 if (!views.orders.classList.contains("hidden")) renderOrdersModule();
                 if (!views.pos.classList.contains("hidden")) renderPosModule();
+                if (!views.reports.classList.contains("hidden")) renderReportsModule();
               }
             }
           );
@@ -7509,6 +8055,683 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
 
       if (window.GW_CLOUD) initShopCloudAndGoogleAuth();
       else window.addEventListener("gw-cloud-ready", initShopCloudAndGoogleAuth, { once: true });
+
+
+      /* =========================================================
+         11G. SPRINT 16: DELIVERY BOY ASSIGNMENT, ORDER BELL ALERT,
+              DAY-END CASH CLOSING & UNIVERSAL REPORT JPG/PDF EXPORT
+         ========================================================= */
+
+      // 1. DELIVERY BOY ASSIGNMENT MODAL
+      function openDeliveryBoyModal(ordId) {
+        const ord = getOnlineOrders().find((x) => x.id === ordId);
+        if (!ord) return;
+        document.getElementById("delOrdIdInput").value = ord.id;
+        document.getElementById("delBoyModalTitle").textContent = `डिलिव्हरीवर पाठवा — ${ord.orderNo}`;
+
+        const lastBoy = loadJson(KEYS.LAST_DEL_BOY, {});
+        document.getElementById("delBoyNameInput").value = ord.deliveryBoyName || lastBoy.name || "";
+        document.getElementById("delBoyMobileInput").value = ord.deliveryBoyMobile || lastBoy.mobile || "";
+        document.getElementById("delEtaSelect").value = String(ord.etaMinutes || 20);
+
+        // Quick pick from active Staff + Shop Owner
+        const shop = getShop();
+        const staffChips = [
+          { name: shop.ownerName || "मालक", mobile: shop.mobile || "" },
+          ...getStaff().filter((s) => s.active).map((s) => ({ name: s.name, mobile: s.mobile || lastBoy.mobile || "" }))
+        ];
+        const chipWrap = document.getElementById("delQuickStaffChips");
+        chipWrap.innerHTML = staffChips.map((stf) =>
+          `<button type="button" class="btn btn-outline btn-xs del-pick-chip" data-n="${escapeHtml(stf.name)}" data-m="${escapeHtml(stf.mobile)}">${escapeHtml(stf.name)}</button>`
+        ).join("");
+        chipWrap.querySelectorAll(".del-pick-chip").forEach((c) => c.addEventListener("click", () => {
+          document.getElementById("delBoyNameInput").value = c.dataset.n;
+          if (c.dataset.m) document.getElementById("delBoyMobileInput").value = c.dataset.m;
+        }));
+        document.getElementById("deliveryBoyModal").classList.remove("hidden");
+      }
+
+      document.getElementById("deliveryBoyForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const ordId = document.getElementById("delOrdIdInput").value;
+        const bName = document.getElementById("delBoyNameInput").value.trim();
+        const bMobile = document.getElementById("delBoyMobileInput").value.trim();
+        const etaMins = Number(document.getElementById("delEtaSelect").value) || 20;
+        if (!/^[6-9]\d{9}$/.test(bMobile)) { showToast("अचूक १० अंकी मोबाईल नंबर टाका.", "error"); return; }
+
+        const list = getOnlineOrders();
+        const i = list.findIndex((x) => x.id === ordId);
+        if (i < 0) return;
+        const ok = await GW_UI.confirm({
+          title: `${list[i].orderNo} डिलिव्हरीवर पाठवा`,
+          message: `डिलिव्हरी प्रतिनिधी: ${bName} (${bMobile}) • अंदाजित वेळ: ~${etaMins} मिनिटे. पक्के करायचे का?`,
+          cancelText: "नाही",
+          okText: "होय, पाठवा"
+        });
+        if (!ok) return;
+
+        safeStore.set(KEYS.LAST_DEL_BOY, JSON.stringify({ name: bName, mobile: bMobile }));
+        list[i].status = "OUT";
+        list[i].deliveryBoyName = bName;
+        list[i].deliveryBoyMobile = bMobile;
+        list[i].etaMinutes = etaMins;
+        list[i].estimatedDeliveryAt = calcEtaClockStr(etaMins);
+        if (!Array.isArray(list[i].statusHistory)) list[i].statusHistory = [];
+        list[i].statusHistory.push({ status: "OUT", time: new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }) });
+        saveOnlineOrders(list);
+
+        document.getElementById("deliveryBoyModal").classList.add("hidden");
+        renderOrdersModule();
+        showToast(`ऑर्डर ${list[i].orderNo} डिलिव्हरीवर पाठवली.`, "success");
+        await offerOrderStatusWhatsApp(list[i], "डिलिव्हरीवर रवाना — ग्राहकाला कळवा");
+      });
+
+      // 2. NEW ONLINE ORDER BELL ALERT (Offline Web Audio Dual-Tone Shop Chime!)
+      let knownOrderIdSet = new Set(getOnlineOrders().map((o) => o.id));
+      function isBellMuted() { return safeStore.get(KEYS.BELL_MUTED) === "1"; }
+
+      function playOrderBell(forcePlay) {
+        if (!forcePlay && isBellMuted()) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = [880, 1174.66, 1318.51];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t0 = ctx.currentTime + idx * 0.14;
+            osc.frequency.setValueAtTime(freq, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.36);
+          });
+          if (window.GW_UI) GW_UI.haptic(80);
+        } catch (e) {}
+      }
+
+      function syncBellButtonUI() {
+        const b = document.getElementById("btnToggleOrderBell");
+        if (!b) return;
+        const muted = isBellMuted();
+        b.innerHTML = GW_UI.icon(muted ? "bellOff" : "bell", 14) + (muted ? " बेल: बंद" : " बेल: सुरू");
+        b.className = "btn btn-sm " + (muted ? "btn-outline" : "btn-info-soft");
+      }
+
+      function checkIncomingOrdersBell() {
+        const orders = getOnlineOrders();
+        const freshNew = orders.filter((o) => o.status === "NEW" && !knownOrderIdSet.has(o.id));
+        orders.forEach((o) => knownOrderIdSet.add(o.id));
+        if (freshNew.length) {
+          playOrderBell(false);
+          showToast(`नवीन ऑनलाईन ऑर्डर आली: ${freshNew[0].orderNo} (${freshNew[0].customerName})`, "success");
+          if (!appShell.classList.contains("hidden")) {
+            if (!views.dashboard.classList.contains("hidden")) renderDashboard();
+            if (!views.orders.classList.contains("hidden")) renderOrdersModule();
+          }
+        }
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === KEYS.ONLINE_ORDERS) checkIncomingOrdersBell();
+      });
+
+      document.getElementById("btnToggleOrderBell").addEventListener("click", () => {
+        safeStore.set(KEYS.BELL_MUTED, isBellMuted() ? "0" : "1");
+        syncBellButtonUI();
+        showToast(isBellMuted() ? "ऑर्डर बेल अलर्ट बंद केला." : "ऑर्डर बेल अलर्ट सुरू केला.", "info");
+      });
+      document.getElementById("btnTestOrderBell").addEventListener("click", () => {
+        playOrderBell(true);
+        showToast("नवीन ऑर्डर बेल चाचणी आवाज!", "info");
+      });
+      syncBellButtonUI();
+
+      // 3. DAY-END CASH CLOSING (दिवसअखेर गल्ला ताळेबंद)
+      function computeCashClosingForDate(dateISO) {
+        const sales = getSales().filter((s) => s.status !== "CANCELLED" && s.dateISO === dateISO);
+        const recoveries = getCustLedger().filter((l) => l.type === "CREDIT" && l.mode === "CASH" && l.dateISO === dateISO);
+        const expenses = getExpenses().filter((ex) => ex.mode === "CASH" && ex.dateISO === dateISO);
+        const purchases = getPurchases().filter((p) => p.status !== "CANCELLED" && p.dateISO === dateISO && (p.paymentMode === "CASH" || p.paymentMode === "PARTIAL"));
+
+        const cashSales = round2(sales.reduce((s, x) => s + Number(x.paidBreakdown?.cash || 0), 0));
+        const cashRecovery = round2(recoveries.reduce((s, x) => s + Number(x.amount || 0), 0));
+        const cashExpense = round2(expenses.reduce((s, x) => s + Number(x.amount || 0), 0));
+        const cashPurchase = round2(purchases.reduce((s, x) => s + Number(x.paidAmount || 0), 0));
+        const opening = Math.max(0, round2(Number(document.getElementById("closingOpeningInput").value) || 0));
+        const expected = round2(opening + cashSales + cashRecovery - cashExpense - cashPurchase);
+        const countedRaw = document.getElementById("closingCountedInput").value;
+        const counted = countedRaw === "" ? expected : round2(Number(countedRaw) || 0);
+        const diff = round2(counted - expected);
+        return { dateISO, opening, cashSales, cashRecovery, cashExpense, cashPurchase, expected, counted, diff };
+      }
+
+      function updateClosingLiveNumbers() {
+        const dateISO = document.getElementById("closingDateInput").value || todayISO();
+        const c = computeCashClosingForDate(dateISO);
+        document.getElementById("clCashSalesVal").textContent = formatINR(c.cashSales);
+        document.getElementById("clCashRecVal").textContent = formatINR(c.cashRecovery);
+        document.getElementById("clCashExpVal").textContent = formatINR(c.cashExpense);
+        document.getElementById("clCashPurVal").textContent = formatINR(c.cashPurchase);
+        document.getElementById("clExpectedVal").textContent = formatINR(c.expected);
+
+        const diffBox = document.getElementById("clDiffBox");
+        if (Math.abs(c.diff) < 0.01) {
+          diffBox.textContent = "अचूक जुळला (₹ 0)";
+          diffBox.style.background = "var(--primary-soft)";
+          diffBox.style.color = "var(--primary-dark)";
+        } else if (c.diff > 0) {
+          diffBox.textContent = `जास्त + ${formatINR(c.diff)}`;
+          diffBox.style.background = "var(--info-soft)";
+          diffBox.style.color = "var(--info)";
+        } else {
+          diffBox.textContent = `कमी − ${formatINR(Math.abs(c.diff))}`;
+          diffBox.style.background = "var(--danger-soft)";
+          diffBox.style.color = "var(--danger)";
+        }
+      }
+
+      function renderCashClosingTab() {
+        const dateInp = document.getElementById("closingDateInput");
+        if (!dateInp.value) dateInp.value = todayISO();
+        const history = getCashClosings();
+        const existingToday = history.find((h) => h.dateISO === dateInp.value);
+        if (existingToday) {
+          document.getElementById("closingOpeningInput").value = existingToday.opening;
+          document.getElementById("closingCountedInput").value = existingToday.counted;
+          document.getElementById("closingNoteInput").value = existingToday.note || "";
+        } else if (history.length && document.getElementById("closingOpeningInput").value === "0") {
+          document.getElementById("closingOpeningInput").value = history[0].counted || 0;
+        }
+        updateClosingLiveNumbers();
+
+        const wrap = document.getElementById("closingHistoryList");
+        wrap.innerHTML = history.length ? history.slice(0, 15).map((h) => `
+          <div class="list-row" style="flex-wrap:wrap;">
+            <div>
+              <strong>${formatDateMr(h.dateISO)} • प्रत्यक्ष: ${formatINRShort(h.counted)}</strong>
+              <small>अपेक्षित: ${formatINRShort(h.expected)} • विक्री: ${formatINRShort(h.cashSales)} • खर्च: ${formatINRShort(h.cashExpense)}${h.note ? " • " + escapeHtml(h.note) : ""}</small>
+            </div>
+            <span class="pill ${Math.abs(h.diff) < 0.01 ? "pill-green" : (h.diff > 0 ? "pill-blue" : "pill-red")}">
+              ${Math.abs(h.diff) < 0.01 ? "अचूक" : (h.diff > 0 ? "+" + formatINRShort(h.diff) : "-" + formatINRShort(Math.abs(h.diff)))}
+            </span>
+          </div>
+        `).join("") : `<div class="empty-state"><strong>अजून कोणताही गल्ला ताळेबंद सेव्ह केलेला नाही.</strong></div>`;
+      }
+
+      document.getElementById("closingDateInput").addEventListener("change", renderCashClosingTab);
+      document.getElementById("closingOpeningInput").addEventListener("input", updateClosingLiveNumbers);
+      document.getElementById("closingCountedInput").addEventListener("input", updateClosingLiveNumbers);
+
+      document.getElementById("btnSaveCashClosing").addEventListener("click", async () => {
+        const dateISO = document.getElementById("closingDateInput").value || todayISO();
+        const c = computeCashClosingForDate(dateISO);
+        const note = document.getElementById("closingNoteInput").value.trim();
+        const ok = await GW_UI.confirm({
+          title: "गल्ला ताळेबंद सेव्ह करा",
+          message: `दिनांक ${formatDateMr(dateISO)} साठी अपेक्षित ${formatINR(c.expected)} व प्रत्यक्ष ${formatINR(c.counted)} सेव्ह करायचे का?`,
+          cancelText: "नाही",
+          okText: "होय, सेव्ह करा"
+        });
+        if (!ok) return;
+
+        const list = getCashClosings().filter((x) => x.dateISO !== dateISO);
+        list.unshift({ ...c, note, by: getSession()?.name || "मालक", savedAt: new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }) });
+        saveCashClosings(list.slice(0, 90));
+        renderCashClosingTab();
+        showToast("दिवसअखेर गल्ला ताळेबंद सेव्ह झाला.", "success");
+      });
+
+      // 4. UNIVERSAL HIGH-RES REPORT CANVAS + JPG & A4 PDF EXPORT ENGINE
+      function buildA4PdfFromCanvas(canvas) {
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.93);
+        const b64 = dataUrl.split(",")[1];
+        const rawBin = atob(b64);
+        const jpegBytes = new Uint8Array(rawBin.length);
+        for (let i = 0; i < rawBin.length; i++) jpegBytes[i] = rawBin.charCodeAt(i);
+
+        // Standard A4 Width = 595.28 pt; Scale height proportionally (min 841.89 pt or exact tall page so nothing gets squished!)
+        const wPt = 595.28;
+        const hPt = Math.max(841.89, +(wPt * (canvas.height / canvas.width)).toFixed(2));
+        const drawH = +(wPt * (canvas.height / canvas.width)).toFixed(2);
+        const drawY = +(hPt - drawH).toFixed(2);
+
+        const enc = new TextEncoder();
+        const parts = [], offsets = [];
+        let totalLen = 0;
+        const pushStr = (s) => { const b = enc.encode(s); parts.push(b); totalLen += b.length; };
+        const pushBytes = (b) => { parts.push(b); totalLen += b.length; };
+
+        pushStr("%PDF-1.4\n");
+        pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+        offsets.push(totalLen); pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        offsets.push(totalLen); pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+        offsets.push(totalLen); pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+        offsets.push(totalLen); pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+        pushBytes(jpegBytes);
+        pushStr("\nendstream\nendobj\n");
+        const contentStr = `q\n${wPt} 0 0 ${drawH} 0 ${drawY} cm\n/Im0 Do\nQ\n`;
+        const contentBytes = enc.encode(contentStr);
+        offsets.push(totalLen); pushStr(`5 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr("endstream\nendobj\n");
+
+        const xrefPos = totalLen;
+        pushStr(`xref\n0 ${offsets.length + 1}\n0000000000 65535 f \n`);
+        offsets.forEach((off) => pushStr(String(off).padStart(10, "0") + " 00000 n \n"));
+        pushStr(`trailer\n<< /Size ${offsets.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+        return new Blob(parts, { type: "application/pdf" });
+      }
+
+      // Clean Two-Pass Report Document Renderer (Shop Letterhead + KPI Strip + Data Tables + Footer)
+      function renderStructuredReportCanvas({ title, subtitle, kpis, tables }) {
+        const shop = getShop();
+        const W = 1000;
+        const pad = 42;
+
+        function paint(ctx, measureOnly) {
+          const rect = (x, yy, ww, hh, r, fill, stroke) => {
+            if (measureOnly) return;
+            ctx.beginPath();
+            ctx.moveTo(x + r, yy); ctx.arcTo(x + ww, yy, x + ww, yy + hh, r);
+            ctx.arcTo(x + ww, yy + hh, x, yy + hh, r); ctx.arcTo(x, yy + hh, x, yy, r);
+            ctx.arcTo(x, yy, x + ww, yy, r); ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+          };
+
+          if (!measureOnly) ctx.textBaseline = "middle";
+
+          // Green Top Letterhead Banner
+          rect(0, 0, W, 128, 0, "#0c831f", null);
+          if (!measureOnly) {
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "left";
+            ctx.font = "700 32px 'Mukta', sans-serif";
+            ctx.fillText(shop.shopName, pad, 42, W - 310);
+            ctx.font = "500 18px 'Mukta', sans-serif";
+            ctx.fillStyle = "rgba(255,255,255,0.9)";
+            ctx.fillText(`${shop.address || ""}, ${shop.city || ""} • मो: ${shop.mobile || ""}`, pad, 76, W - 310);
+            const taxLine = [shop.gstin ? "GSTIN: " + shop.gstin : "", shop.fssaiNo ? "FSSAI: " + shop.fssaiNo : ""].filter(Boolean).join("  |  ");
+            if (taxLine) ctx.fillText(taxLine, pad, 104, W - 310);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#fde68a";
+            ctx.font = "700 22px 'Mukta', sans-serif";
+            ctx.fillText(title, W - pad, 44, 280);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "600 16px 'Mukta', sans-serif";
+            ctx.fillText(subtitle || "", W - pad, 74, 280);
+            ctx.fillText("तारीख: " + formatDateMr(todayISO()), W - pad, 102, 280);
+          }
+
+          let y = 154;
+
+          // KPI Cards Row
+          if (kpis && kpis.length) {
+            const cols = Math.min(4, kpis.length);
+            const gap = 14;
+            const cw = (W - pad * 2 - gap * (cols - 1)) / cols;
+            const ch = 82;
+            kpis.forEach((kp, idx) => {
+              const row = Math.floor(idx / cols), col = idx % cols;
+              const cx = pad + col * (cw + gap);
+              const cy = y + row * (ch + gap);
+              rect(cx, cy, cw, ch, 12, kp.bg || "#f5f6f8", kp.border || "#d5dce6");
+              if (!measureOnly) {
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#4b5563";
+                ctx.font = "600 16px 'Mukta', sans-serif";
+                ctx.fillText(kp.label, cx + 14, cy + 26, cw - 24);
+                ctx.fillStyle = kp.color || "#111827";
+                ctx.font = "700 25px 'Mukta', sans-serif";
+                ctx.fillText(kp.value, cx + 14, cy + 58, cw - 24);
+              }
+            });
+            y += Math.ceil(kpis.length / cols) * (ch + gap) + 12;
+          }
+
+          // Structured Tables
+          (tables || []).forEach((tbl) => {
+            if (tbl.heading) {
+              if (!measureOnly) {
+                ctx.fillStyle = "#0f172a"; ctx.textAlign = "left";
+                ctx.font = "700 21px 'Mukta', sans-serif";
+                ctx.fillText(tbl.heading, pad, y + 12);
+              }
+              y += 34;
+            }
+            const colWidths = tbl.widths || tbl.headers.map(() => (W - pad * 2) / tbl.headers.length);
+            const colAligns = tbl.aligns || tbl.headers.map((_, ci) => ci === 0 ? "left" : "right");
+
+            // Header bar
+            rect(pad, y, W - pad * 2, 40, 8, "#eef2f6", "#cbd5e1");
+            if (!measureOnly) {
+              ctx.fillStyle = "#111827"; ctx.font = "700 17px 'Mukta', sans-serif";
+              let x = pad;
+              tbl.headers.forEach((h, ci) => {
+                const w = colWidths[ci];
+                ctx.textAlign = colAligns[ci] || "left";
+                ctx.fillText(h, colAligns[ci] === "right" ? x + w - 12 : x + 12, y + 21, w - 20);
+                x += w;
+              });
+            }
+            y += 42;
+
+            const rows = tbl.rows && tbl.rows.length ? tbl.rows : [[tbl.emptyText || "नोंद उपलब्ध नाही"]];
+            rows.forEach((row, ri) => {
+              const isBold = !!row._bold;
+              const cells = Array.isArray(row) ? row : row.cells;
+              const rowBg = isBold ? "#eaf7ec" : (ri % 2 === 1 ? "#fafbfc" : "#ffffff");
+              rect(pad, y, W - pad * 2, 38, 0, rowBg, "#e5e7eb");
+              if (!measureOnly) {
+                ctx.fillStyle = isBold ? "#065f46" : "#111827";
+                ctx.font = (isBold ? "700" : "500") + " 16.5px 'Mukta', sans-serif";
+                let x = pad;
+                cells.forEach((val, ci) => {
+                  const w = colWidths[ci] || 120;
+                  const align = colAligns[ci] || "left";
+                  ctx.textAlign = align;
+                  ctx.fillText(String(val == null ? "" : val), align === "right" ? x + w - 12 : x + 12, y + 20, w - 20);
+                  x += w;
+                });
+              }
+              y += 38;
+            });
+            y += 26;
+          });
+
+          // Footer Credit Bar
+          y += 10;
+          rect(pad, y, W - pad * 2, 46, 10, "#f1f5f9", "#cbd5e1");
+          if (!measureOnly) {
+            ctx.fillStyle = "#0f172a"; ctx.textAlign = "center";
+            ctx.font = "700 17px 'Mukta', sans-serif";
+            ctx.fillText(BILL_CREDIT_LINE + "  •  Generated: " + formatDateMr(todayISO()) + " " + new Date().toLocaleTimeString("mr-IN", { hour: "2-digit", minute: "2-digit" }), W / 2, y + 24, W - pad * 2 - 20);
+          }
+          return y + 74;
+        }
+
+        const exactH = Math.ceil(paint(null, true));
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = exactH;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, exactH);
+        paint(ctx, false);
+        return canvas;
+      }
+
+      function buildActiveReportData() {
+        const period = document.getElementById("reportPeriodSelect").value;
+        const pMap = { TODAY: "आजचा अहवाल", MONTH: "या महिन्याचा अहवाल", FY: "आर्थिक वर्ष अहवाल", ALL: "एकूण सर्व अहवाल" };
+        const sales = getSales().filter((s) => s.status !== "CANCELLED" && matchesPeriod(s.dateISO, period));
+        const purchases = getPurchases().filter((p) => p.status !== "CANCELLED" && matchesPeriod(p.dateISO, period));
+        const expenses = getExpenses().filter((ex) => matchesPeriod(ex.dateISO, period));
+        const recoveries = getCustLedger().filter((l) => l.type === "CREDIT" && l.mode !== "REVERSAL" && matchesPeriod(l.dateISO, period));
+        const isOwner = getSession()?.role === "owner";
+
+        if (activeReportTab === "pnl") {
+          const totalSales = round2(sales.reduce((s, x) => s + Number(x.grandTotal || 0), 0));
+          const saleCash = round2(sales.reduce((s, x) => s + Number(x.paidBreakdown?.cash || 0), 0));
+          const saleUpi = round2(sales.reduce((s, x) => s + Number(x.paidBreakdown?.upi || 0), 0));
+          const saleCredit = round2(sales.reduce((s, x) => s + Number(x.paidBreakdown?.credit || 0), 0));
+          const recTotal = round2(recoveries.reduce((s, x) => s + Number(x.amount || 0), 0));
+          const grossProfit = round2(sales.reduce((s, x) => s + Number(x.profit || 0), 0));
+          const totalExpenses = round2(expenses.reduce((s, x) => s + Number(x.amount || 0), 0));
+          const totalPurchases = round2(purchases.reduce((s, x) => s + Number(x.grandTotal || 0), 0));
+          const netProfit = round2(grossProfit - totalExpenses);
+
+          return {
+            filePrefix: "PnL_Report",
+            title: "विक्री व नफा-तोटा अहवाल",
+            subtitle: pMap[period] || period,
+            kpis: [
+              { label: "एकूण विक्री (" + sales.length + " बिले)", value: formatINRShort(totalSales), color: "#0c831f", bg: "#eaf7ec" },
+              { label: "रोकड + UPI जमा", value: formatINRShort(saleCash + saleUpi + recTotal), color: "#2563eb", bg: "#eff6ff" },
+              { label: "दुकान खर्च", value: formatINRShort(totalExpenses), color: "#dc2626", bg: "#fef2f2" },
+              { label: isOwner ? "निव्वळ नफा / तोटा" : "उधारी विक्री", value: formatINRShort(isOwner ? netProfit : saleCredit), color: netProfit >= 0 ? "#065f46" : "#dc2626", bg: "#fffbeb" }
+            ],
+            tables: [
+              {
+                heading: "नफा-तोटा ताळेबंद",
+                headers: ["तपशील", "रक्कम ₹"],
+                widths: [650, 266], aligns: ["left", "right"],
+                rows: [
+                  ["एकूण विक्री (Total Sales)", formatINR(totalSales)],
+                  ["उधारी वसुली (Udhaari Recovery)", "+ " + formatINR(recTotal)],
+                  ["होलसेल माल खरेदी (Purchases)", formatINR(totalPurchases)],
+                  ...(isOwner ? [["मालावरील ढोबळ नफा (Gross Profit)", formatINR(grossProfit)]] : []),
+                  ["वजा: एकूण दुकान खर्च", "- " + formatINR(totalExpenses)],
+                  ...(isOwner ? [{ _bold: true, cells: ["निव्वळ नफा / तोटा (Net Profit)", formatINR(netProfit)] }] : [])
+                ]
+              },
+              {
+                heading: "प्रमुख विक्री बिले (अलीकडील २५)",
+                headers: ["बिल क्र.", "तारीख", "ग्राहक", "पेमेंट", "रक्कम ₹"],
+                widths: [150, 140, 326, 130, 170], aligns: ["left", "left", "left", "right", "right"],
+                rows: sales.slice(0, 25).map((s) => [s.invoiceNo, formatDateMr(s.dateISO), s.customerName, s.paymentMode, formatINR(s.grandTotal)])
+              }
+            ]
+          };
+        }
+
+        if (activeReportTab === "gst") {
+          const gstSales = sales.filter((s) => s.billingType === "GST");
+          const allItems = [];
+          gstSales.forEach((s) => (s.items || []).forEach((it) => allItems.push(it)));
+          const slabs = computeGstSlabs(allItems, true);
+          const taxable = round2(slabs.reduce((s, sl) => s + sl.taxable, 0));
+          const cgst = round2(slabs.reduce((s, sl) => s + sl.cgst, 0));
+          const sgst = round2(slabs.reduce((s, sl) => s + sl.sgst, 0));
+          const taxTot = round2(slabs.reduce((s, sl) => s + sl.tax, 0));
+          return {
+            filePrefix: "GST_Report",
+            title: "GST विक्री कर अहवाल",
+            subtitle: pMap[period] || period,
+            kpis: [
+              { label: "एकूण GST बिले", value: String(gstSales.length), color: "#2563eb", bg: "#eff6ff" },
+              { label: "करपात्र रक्कम", value: formatINRShort(taxable), color: "#111827", bg: "#f5f6f8" },
+              { label: "CGST + SGST", value: formatINRShort(cgst) + " + " + formatINRShort(sgst), color: "#0c831f", bg: "#eaf7ec" },
+              { label: "एकूण GST कर", value: formatINRShort(taxTot), color: "#d97706", bg: "#fffbeb" }
+            ],
+            tables: [
+              {
+                heading: "GST दरानुसार कर तपशील (GSTR-1 सारांश)",
+                headers: ["GST %", "करपात्र रक्कम ₹", "CGST ₹", "SGST ₹", "एकूण कर ₹"],
+                widths: [156, 210, 180, 180, 190], aligns: ["left", "right", "right", "right", "right"],
+                rows: [
+                  ...slabs.map((sl) => [sl.gstRate + "% GST", sl.taxable.toFixed(2), sl.cgst.toFixed(2), sl.sgst.toFixed(2), sl.tax.toFixed(2)]),
+                  { _bold: true, cells: ["एकूण GST", taxable.toFixed(2), cgst.toFixed(2), sgst.toFixed(2), taxTot.toFixed(2)] }
+                ]
+              },
+              {
+                heading: "GST बिल यादी (अलीकडील २५)",
+                headers: ["बिल क्र.", "तारीख", "ग्राहक", "करपात्र ₹", "GST ₹", "एकूण ₹"],
+                widths: [130, 125, 251, 140, 125, 145], aligns: ["left", "left", "left", "right", "right", "right"],
+                rows: gstSales.slice(0, 25).map((s) => [s.invoiceNo, formatDateMr(s.dateISO), s.customerName, round2(s.taxableTotal || 0).toFixed(2), round2(s.taxTotal || 0).toFixed(2), round2(s.grandTotal || 0).toFixed(2)])
+              }
+            ]
+          };
+        }
+
+        if (activeReportTab === "stock") {
+          const prods = getProducts();
+          const stockCost = round2(prods.reduce((s, p) => s + Number(p.stock) * Number(p.purchasePrice), 0));
+          const stockSell = round2(prods.reduce((s, p) => s + Number(p.stock) * Number(p.sellingPrice), 0));
+          const custDue = round2(getCustomers().reduce((s, c) => s + Number(c.balance || 0), 0));
+          const supDue = round2(getSuppliers().reduce((s, sp) => s + Number(sp.balance || 0), 0));
+          const lowItems = prods.filter((p) => Number(p.stock) <= Number(p.minStock));
+          const dueCusts = getCustomers().filter((c) => Number(c.balance || 0) > 0);
+          return {
+            filePrefix: "Stock_Udhaari_Report",
+            title: "स्टॉक व उधारी अहवाल",
+            subtitle: "सध्याची स्थिती (" + formatDateMr(todayISO()) + ")",
+            kpis: [
+              { label: "स्टॉक (खरेदी दर)", value: isOwner ? formatINRShort(stockCost) : "-", color: "#111827", bg: "#f5f6f8" },
+              { label: "स्टॉक (विक्री दर)", value: formatINRShort(stockSell), color: "#0c831f", bg: "#eaf7ec" },
+              { label: "ग्राहक उधारी येणे", value: formatINRShort(custDue), color: "#d97706", bg: "#fffbeb" },
+              { label: "व्यापारी देणे बाकी", value: formatINRShort(supDue), color: "#dc2626", bg: "#fef2f2" }
+            ],
+            tables: [
+              {
+                heading: "कमी स्टॉक वस्तू यादी (" + lowItems.length + ")",
+                headers: ["प्रॉडक्ट", "सध्याचा स्टॉक", "किमान अलर्ट", "खरेदी दर ₹"],
+                widths: [416, 170, 160, 170], aligns: ["left", "right", "right", "right"],
+                rows: lowItems.map((p) => [p.name, `${p.stock} ${p.unit}`, `${p.minStock} ${p.unit}`, isOwner ? formatINRShort(p.purchasePrice) : "-"]),
+                emptyText: "सर्व स्टॉक पुरेसा आहे"
+              },
+              {
+                heading: "ग्राहक उधारी बाकी यादी (" + dueCusts.length + ")",
+                headers: ["ग्राहक नाव", "मोबाईल", "गाव / पत्ता", "बाकी रक्कम ₹"],
+                widths: [260, 170, 286, 200], aligns: ["left", "left", "left", "right"],
+                rows: dueCusts.map((c) => [c.name, c.mobile || "-", c.address || "-", formatINR(c.balance)]),
+                emptyText: "कोणतीही ग्राहक उधारी बाकी नाही"
+              }
+            ]
+          };
+        }
+
+        if (activeReportTab === "exp") {
+          const totalExp = round2(expenses.reduce((s, x) => s + Number(x.amount || 0), 0));
+          const catMap = {};
+          expenses.forEach((ex) => { catMap[ex.category] = round2((catMap[ex.category] || 0) + Number(ex.amount || 0)); });
+          return {
+            filePrefix: "Expense_Report",
+            title: "दुकान खर्च अहवाल",
+            subtitle: pMap[period] || period,
+            kpis: [
+              { label: "एकूण खर्च नोंदी", value: String(expenses.length), color: "#2563eb", bg: "#eff6ff" },
+              { label: "एकूण खर्च रक्कम", value: formatINRShort(totalExp), color: "#dc2626", bg: "#fef2f2" }
+            ],
+            tables: [
+              {
+                heading: "प्रकारानुसार खर्च सारांश",
+                headers: ["खर्च प्रकार", "टक्केवारी", "एकूण रक्कम ₹"],
+                widths: [480, 186, 250], aligns: ["left", "right", "right"],
+                rows: Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, (totalExp > 0 ? Math.round((v / totalExp) * 100) : 0) + "%", formatINR(v)])
+              },
+              {
+                heading: "खर्चाची सविस्तर यादी (अलीकडील ३०)",
+                headers: ["तारीख", "प्रकार", "तपशील", "पद्धत", "रक्कम ₹"],
+                widths: [130, 190, 316, 110, 170], aligns: ["left", "left", "left", "right", "right"],
+                rows: expenses.slice(0, 30).map((ex) => [formatDateMr(ex.dateISO), ex.category, ex.note || "-", ex.mode === "UPI" ? "UPI" : "रोकड", formatINR(ex.amount)])
+              }
+            ]
+          };
+        }
+
+        // Day-End Cash Closing Report
+        const dateISO = document.getElementById("closingDateInput").value || todayISO();
+        const c = computeCashClosingForDate(dateISO);
+        const hist = getCashClosings();
+        return {
+          filePrefix: "Cash_Closing_" + dateISO,
+          title: "दिवसअखेर गल्ला ताळेबंद",
+          subtitle: "दिनांक: " + formatDateMr(dateISO),
+          kpis: [
+            { label: "सुरुवातीची शिल्लक", value: formatINRShort(c.opening), color: "#111827", bg: "#f5f6f8" },
+            { label: "अपेक्षित रोकड", value: formatINRShort(c.expected), color: "#2563eb", bg: "#eff6ff" },
+            { label: "प्रत्यक्ष मोजलेली", value: formatINRShort(c.counted), color: "#0c831f", bg: "#eaf7ec" },
+            { label: "तफावत (फरक)", value: Math.abs(c.diff) < 0.01 ? "अचूक ₹0" : (c.diff > 0 ? "+" + formatINRShort(c.diff) : "-" + formatINRShort(Math.abs(c.diff))), color: c.diff < 0 ? "#dc2626" : "#0c831f", bg: "#fffbeb" }
+          ],
+          tables: [
+            {
+              heading: "आजच्या गल्ल्याचा हिशोब (" + formatDateMr(dateISO) + ")",
+              headers: ["तपशील", "रक्कम ₹"],
+              widths: [650, 266], aligns: ["left", "right"],
+              rows: [
+                ["सुरुवातीची गल्ला शिल्लक (Opening)", formatINR(c.opening)],
+                ["+ आजची रोकड विक्री", "+ " + formatINR(c.cashSales)],
+                ["+ आजची रोकड उधारी वसुली", "+ " + formatINR(c.cashRecovery)],
+                ["− आजचा रोकड दुकान खर्च", "- " + formatINR(c.cashExpense)],
+                ["− आजची रोकड माल खरेदी", "- " + formatINR(c.cashPurchase)],
+                { _bold: true, cells: ["गल्ल्यात अपेक्षित रोकड", formatINR(c.expected)] },
+                { _bold: true, cells: ["प्रत्यक्ष मोजलेली रोकड", formatINR(c.counted)] }
+              ]
+            },
+            {
+              heading: "मागील गल्ला ताळेबंद इतिहास",
+              headers: ["तारीख", "अपेक्षित ₹", "प्रत्यक्ष ₹", "तफावत ₹", "टीप"],
+              widths: [140, 175, 175, 160, 266], aligns: ["left", "right", "right", "right", "left"],
+              rows: hist.slice(0, 15).map((h) => [formatDateMr(h.dateISO), round2(h.expected).toFixed(2), round2(h.counted).toFixed(2), round2(h.diff).toFixed(2), h.note || "-"])
+            }
+          ]
+        };
+      }
+
+      async function exportCurrentReport(format) {
+        const spec = buildActiveReportData();
+        const canvas = renderStructuredReportCanvas(spec);
+        const fname = `${spec.filePrefix}_${todayISO()}.${format}`;
+        if (format === "jpg") {
+          const blob = await new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.94));
+          triggerDownloadBlob(blob, fname);
+          showToast("अहवाल JPG मध्ये डाऊनलोड झाला.", "success");
+        } else {
+          const pdfBlob = buildA4PdfFromCanvas(canvas);
+          triggerDownloadBlob(pdfBlob, fname);
+          showToast("अहवाल PDF मध्ये डाऊनलोड झाला.", "success");
+        }
+      }
+
+      document.getElementById("btnExportReportJpg").addEventListener("click", () => exportCurrentReport("jpg"));
+      document.getElementById("btnExportReportPdf").addEventListener("click", () => exportCurrentReport("pdf"));
+
+      // Ledger Modal JPG & PDF Export (Customer & Supplier Statements!)
+      async function exportActiveLedger(format) {
+        if (!activeLedgerCtx) return;
+        const isCust = activeLedgerCtx.kind === "CUSTOMER";
+        const entity = isCust
+          ? getCustomers().find((x) => x.id === activeLedgerCtx.entityId)
+          : getSuppliers().find((x) => x.id === activeLedgerCtx.entityId);
+        if (!entity) return;
+        const entries = isCust
+          ? getCustLedger().filter((l) => l.customerId === entity.id)
+          : getSupLedger().filter((l) => l.supplierId === entity.id);
+
+        const canvas = renderStructuredReportCanvas({
+          title: isCust ? "ग्राहक उधारी खातेवही" : "व्यापारी खातेवही",
+          subtitle: `${entity.name} (${entity.mobile || "-"})`,
+          kpis: [
+            { label: isCust ? "ग्राहक" : "व्यापारी", value: entity.name, color: "#111827", bg: "#f5f6f8" },
+            { label: "शिल्लक बाकी", value: formatINR(entity.balance || 0), color: Number(entity.balance || 0) > 0 ? "#dc2626" : "#0c831f", bg: "#fffbeb" }
+          ],
+          tables: [{
+            heading: "खातेवही व्यवहार (" + entries.length + " नोंदी)",
+            headers: ["तारीख", "तपशील", "पद्धत", "जमा/नावे ₹", "शिल्लक ₹"],
+            widths: [130, 356, 110, 160, 160], aligns: ["left", "left", "right", "right", "right"],
+            rows: entries.slice(0, 40).map((en) => [
+              formatDateMr(en.dateISO),
+              en.note || (en.type === "DEBIT" ? "उधारी" : "जमा"),
+              en.mode || "-",
+              (en.type === "DEBIT" ? "+ " : "- ") + round2(en.amount).toFixed(2),
+              round2(en.balanceAfter || 0).toFixed(2)
+            ])
+          }]
+        });
+
+        const safeName = (entity.name || "Ledger").replace(/\s+/g, "_").slice(0, 20);
+        const fname = `Ledger_${safeName}_${todayISO()}.${format}`;
+        if (format === "jpg") {
+          const blob = await new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.94));
+          triggerDownloadBlob(blob, fname);
+          showToast("खातेवही JPG डाऊनलोड झाली.", "success");
+        } else {
+          const pdfBlob = buildA4PdfFromCanvas(canvas);
+          triggerDownloadBlob(pdfBlob, fname);
+          showToast("खातेवही PDF डाऊनलोड झाली.", "success");
+        }
+      }
+
+      document.getElementById("btnLedgerExportJpg").addEventListener("click", () => exportActiveLedger("jpg"));
+      document.getElementById("btnLedgerExportPdf").addEventListener("click", () => exportActiveLedger("pdf"));
 
       /* =========================================================
          12. BOOT

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style id="gwCoreCss">
 /* =====================================================================
    GrampWeb Grocery — Multi-Tone 60-30-10 Theme Core (v13 GitHub Edition)
@@ -1132,6 +1132,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
     whatsappBrand: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/>',
+    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>',
+    fileImg: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    filePdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/>',
     flash: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
   };
 
@@ -1403,10 +1407,32 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     );
   }
 
-  function showInstallGuideSheet(appLabel) {
+  async function showInstallGuideSheet(appLabel) {
     const existing = document.getElementById("gwConfirmBackdrop");
     if (existing) existing.remove();
     const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    const isHttps = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    let swReady = false;
+    let iconOk = false;
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        swReady = !!(reg && (reg.active || reg.installing || reg.waiting));
+      }
+    } catch (e) {}
+    try {
+      if (isHttps) {
+        const r = await fetch("./icon-192.png", { method: "HEAD" });
+        iconOk = r.ok;
+      }
+    } catch (e) {}
+
+    const diagNote = !isHttps
+      ? "लोकल फाईलवर Chrome अ‍ॅप इन्स्टॉल देत नाही — GitHub Pages / Hostinger HTTPS लिंकवर उघडा."
+      : (!iconOk
+          ? "टीप: सर्व्हरवर icon-192.png व icon-512.png फाईल्स root मध्ये अपलोड असल्याची खात्री करा."
+          : (swReady ? "सर्व्हर व PWA तयार आहे. खालीलप्रमाणे इन्स्टॉल करा:" : "पेज एकदा रिफ्रेश करून खालीलप्रमाणे इन्स्टॉल करा:"));
+
     const backdrop = document.createElement("div");
     backdrop.id = "gwConfirmBackdrop";
     backdrop.className = "gw-confirm-backdrop";
@@ -1415,11 +1441,12 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
     const stepsHtml = isIos
       ? "1. तळाच्या <strong>Share</strong> बटनावर टॅप करा.<br />2. खाली स्क्रोल करून <strong>Add to Home Screen</strong> निवडा."
-      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Install app</strong> किंवा <strong>Add to Home screen</strong> वर टॅप करा.<br />3. त्यानंतर <strong>Install</strong> दाबा — अ‍ॅप होम स्क्रीनवर येईल.";
+      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Add to Home screen</strong> वर टॅप करून <strong>Install</strong> निवडा.<br />3. अ‍ॅप आयकॉन थेट तुमच्या होम स्क्रीनवर येईल.";
 
     backdrop.innerHTML = `
       <div class="gw-confirm-sheet">
         <h4>${safe(appLabel || "अ‍ॅप इन्स्टॉल करा")}</h4>
+        <div style="font-size:12px; padding:7px 9px; border-radius:8px; background:var(--info-soft); color:var(--info); font-weight:600; margin-bottom:10px;">${safe(diagNote)}</div>
         <p style="margin-bottom:14px; line-height:1.6;">${stepsHtml}</p>
         <button type="button" id="gwConfCancel" class="btn btn-primary btn-full">समजले</button>
       </div>
@@ -1428,6 +1455,47 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     const close = () => backdrop.remove();
     backdrop.querySelector("#gwConfCancel").addEventListener("click", close);
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  }
+
+  function promptReasonDialog({ title, message, reasons, okText, cancelText, danger } = {}) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById("gwConfirmBackdrop");
+      if (existing) existing.remove();
+      const backdrop = document.createElement("div");
+      backdrop.id = "gwConfirmBackdrop";
+      backdrop.className = "gw-confirm-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+      const chips = (reasons || ["माल संपला आहे", "डिलिव्हरी क्षेत्राबाहेर", "दुकान बंद आहे", "किमान ऑर्डर अपूर्ण"]).map((r, i) =>
+        `<button type="button" class="btn btn-outline btn-xs gw-reason-chip" data-r="${safe(r)}" style="${i === 0 ? "border-color:var(--danger); background:var(--danger-soft); color:var(--danger);" : ""}">${safe(r)}</button>`
+      ).join("");
+      backdrop.innerHTML = `
+        <div class="gw-confirm-sheet">
+          <h4>${safe(title || "कारण निवडा")}</h4>
+          <p style="margin-bottom:10px;">${safe(message || "")}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">${chips}</div>
+          <input type="text" id="gwReasonInput" value="${safe((reasons && reasons[0]) || "माल संपला आहे")}" placeholder="किंवा स्वतःचे कारण लिहा..." style="margin-bottom:14px;" />
+          <div class="gw-confirm-actions">
+            <button type="button" id="gwConfCancel" class="btn btn-outline">${safe(cancelText || "नाही, मागे जा")}</button>
+            <button type="button" id="gwConfOk" class="btn ${danger ? "btn-danger" : "btn-primary"}">${safe(okText || "होय, नाकारा")}</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      const inp = backdrop.querySelector("#gwReasonInput");
+      backdrop.querySelectorAll(".gw-reason-chip").forEach((c) => c.addEventListener("click", () => {
+        inp.value = c.dataset.r;
+        backdrop.querySelectorAll(".gw-reason-chip").forEach((b) => {
+          b.style.borderColor = ""; b.style.background = ""; b.style.color = "";
+        });
+        c.style.borderColor = "var(--danger)"; c.style.background = "var(--danger-soft)"; c.style.color = "var(--danger)";
+      }));
+      const finish = (val) => { backdrop.remove(); resolve(val); };
+      backdrop.querySelector("#gwConfCancel").addEventListener("click", () => finish(null));
+      backdrop.querySelector("#gwConfOk").addEventListener("click", () => { haptic(14); finish(inp.value.trim() || "दुकानदाराने ऑर्डर नाकारली"); });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) finish(null); });
+    });
   }
 
   async function triggerInstall(appLabel) {
@@ -1449,7 +1517,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
     navigator.serviceWorker.register("./service-worker.js").catch(() => {});
   }
 
-  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
+  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, promptReason: promptReasonDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
 })();
 
   </script>
@@ -1631,7 +1699,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         const logged = getLoggedInCustomerRecord();
         let list = getOnlineOrders();
         if (logged) list = list.filter((o) => o.customerMobile === logged.mobile);
-        const cnt = list.filter((o) => o.status !== "DONE" && o.status !== "CANCELLED").length;
+        const cnt = list.filter((o) => o.status !== "DONE" && o.status !== "CANCELLED" && o.status !== "REJECTED").length;
         b.textContent = cnt;
         b.classList.toggle("hidden", cnt === 0);
       }
@@ -2174,9 +2242,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           </div>
         `).join("");
 
-        wrap.querySelectorAll(".repeat-order-btn").forEach((b) => b.addEventListener("click", () => {
+        wrap.querySelectorAll(".repeat-order-btn").forEach((b) => b.addEventListener("click", async () => {
           const ord = getOnlineOrders().find((x) => x.id === b.dataset.id);
           if (!ord) return;
+          if (!(await GW_UI.confirm({ title: "पुन्हा ऑर्डर करा", message: `${ord.orderNo} मधील सर्व ${ord.items.length} वस्तू कार्टमध्ये जोडायच्या का?`, cancelText: "नाही", okText: "होय, जोडा" }))) return;
           ord.items.forEach((it) => {
             for (let k = 0; k < Math.max(1, Math.round(it.qty)); k++) addToStoreCart(it.productId);
           });
@@ -2186,19 +2255,25 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       }
 
       function buildCustTrackerHtml(o) {
+        if (o.status === "REJECTED") {
+          return `<div style="text-align:center; padding:7px 9px; border-radius:8px; background:var(--danger-soft); border:1px dashed var(--danger); color:var(--danger); font-size:12px; font-weight:700; margin:6px 0;">दुकानदाराने ही ऑर्डर नाकारली आहे${o.rejectReason ? `<br />कारण: ${escapeHtml(o.rejectReason)}` : ""}</div>`;
+        }
         if (o.status === "CANCELLED") {
           return `<div style="text-align:center; padding:6px; border-radius:8px; background:var(--danger-soft); color:var(--danger); font-size:12px; font-weight:700; margin:6px 0;">ऑर्डर रद्द झाली</div>`;
         }
         const steps = [
-          { key: "NEW", label: "मिळाली", ico: "1" },
+          { key: "ACCEPTED", label: "स्वीकारली", ico: "1" },
           { key: "PACKING", label: "पॅकिंग", ico: "2" },
           { key: "OUT", label: "रवाना", ico: "3" },
           { key: "DONE", label: "पूर्ण", ico: "4" }
         ];
-        const idx = Math.max(0, steps.findIndex((st) => st.key === o.status));
+        const idx = o.status === "NEW" ? -1 : steps.findIndex((st) => st.key === o.status);
         const histMap = {};
         (o.statusHistory || []).forEach((h) => { histMap[h.status] = h.time; });
-        return `<div class="c-tracker">${steps.map((st, i) => {
+        const waitBanner = o.status === "NEW"
+          ? `<div style="text-align:center; font-size:11.5px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 8px; border-radius:7px; margin:5px 0;">दुकानदाराच्या मंजुरीची प्रतीक्षा आहे...</div>`
+          : "";
+        return waitBanner + `<div class="c-tracker">${steps.map((st, i) => {
           const cls = i < idx ? "done" : (i === idx ? (o.status === "DONE" ? "done" : "current") : "");
           return `<div class="ct-step ${cls}"><div class="ct-dot">${i < idx || (i === idx && o.status === "DONE") ? GW_UI.icon("check", 13) : st.ico}</div><span>${st.label}</span>${histMap[st.key] ? `<small style="font-size:9.5px; opacity:0.8;">${escapeHtml(histMap[st.key])}</small>` : ""}</div>`;
         }).join("")}</div>`;
@@ -2227,7 +2302,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
           const etaAt = o.estimatedDeliveryAt || "";
           const etaBanner = o.status === "DONE"
             ? `<div class="c-eta-strip"><span>ऑर्डर घरपोच पोहोचली</span><span>धन्यवाद</span></div>`
-            : o.status === "CANCELLED"
+            : (o.status === "CANCELLED" || o.status === "REJECTED")
               ? ""
               : `<div class="c-eta-strip"><span>अंदाजित वेळ: ~${etaMins} मिनिटे</span><span>${etaAt ? escapeHtml(etaAt) + " पर्यंत" : ""}</span></div>`;
 
@@ -2248,7 +2323,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
 
               <div style="font-size:12.5px; color:var(--text-muted); background:var(--bg-subtle); padding:7px 9px; border-radius:8px; margin:6px 0;">
                 <strong>माल (${(o.items || []).length}):</strong> ${(o.items || []).map((i) => `${i.name} (${i.qty} ${i.unit})`).join(", ")}<br />
-                <strong>पत्ता:</strong> ${escapeHtml(o.address || "-")}${o.lat && o.lng ? " • GPS जोडले" : ""}${o.deliveryNote ? `<br /><strong>सूचना:</strong> ${escapeHtml(o.deliveryNote)}` : ""}<div style="font-size:10.5px; color:var(--danger); margin-top:3px; font-weight:600;">* ऑर्डर रद्द करता येत नाही.</div>
+                ${o.removedItems && o.removedItems.length ? `<div style="color:var(--danger); font-weight:700; margin-bottom:3px;">उपलब्ध नसल्याने वगळलेल्या वस्तू: ${o.removedItems.map((r) => escapeHtml(r.name)).join(", ")}</div>` : ""}
+                <strong>पत्ता:</strong> ${escapeHtml(o.address || "-")}${o.lat && o.lng ? " • GPS जोडले" : ""}${o.deliveryNote ? `<br /><strong>सूचना:</strong> ${escapeHtml(o.deliveryNote)}` : ""}${o.deliveryBoyName ? `<div style="margin-top:5px; padding:5px 8px; border-radius:7px; background:var(--info-soft); color:var(--info); font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:6px;"><span>डिलिव्हरी प्रतिनिधी: ${escapeHtml(o.deliveryBoyName)}</span>${o.deliveryBoyMobile ? `<a href="tel:+91${String(o.deliveryBoyMobile).replace(/\D/g, "")}" style="color:var(--info); text-decoration:underline;">कॉल करा</a>` : ""}</div>` : ""}<div style="font-size:10.5px; color:var(--danger); margin-top:3px; font-weight:600;">* ऑर्डर रद्द करता येत नाही.</div>
               </div>
 
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -2478,7 +2554,8 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
         showToast("खाते तयार झाले.", "success");
       });
 
-      document.getElementById("btnCustLogout").addEventListener("click", () => {
+      document.getElementById("btnCustLogout").addEventListener("click", async () => {
+        if (!(await GW_UI.confirm({ title: "लॉगआऊट", message: "तुमच्या ग्राहक खात्यातून बाहेर पडायचे का?", cancelText: "नाही", okText: "होय, लॉगआऊट", danger: true }))) return;
         saveCustSession(null);
         closeModalClean("custProfileModal");
         updateCustHeaderChip();
@@ -2564,15 +2641,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       function bootCustCloud() {
         const cloud = window.GW_CLOUD;
         if (!cloud) return;
-        const instBtn = document.getElementById("btnInstallCustApp");
-        const syncCustInst = () => { if (instBtn) instBtn.classList.toggle("hidden", GW_UI.isStandalonePwaMode()); };
-        syncCustInst();
-        window.addEventListener("gw-app-installed", () => { syncCustInst(); showToast("किराणा स्टोअर अ‍ॅप इन्स्टॉल झाले.", "success"); });
-        if (instBtn) instBtn.addEventListener("click", async () => {
-          const res = await GW_UI.triggerInstall("किराणा स्टोअर अ‍ॅप इन्स्टॉल करा");
-          if (res === "ACCEPTED") { syncCustInst(); showToast("अ‍ॅप इन्स्टॉल झाले.", "success"); }
-          else if (res === "ALREADY_INSTALLED") showToast("अ‍ॅप आधीच इन्स्टॉल आहे.", "info");
-        });
+
 
         if (cloud.isCloudEnabled) {
           cloud.startRealtimeSync(
@@ -2599,6 +2668,15 @@ input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle
       }, { passive: true });
       if (backTopBtn) backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
+        const instBtn = document.getElementById("btnInstallCustApp");
+        const syncCustInst = () => { if (instBtn) instBtn.classList.toggle("hidden", GW_UI.isStandalonePwaMode()); };
+        syncCustInst();
+        window.addEventListener("gw-app-installed", () => { syncCustInst(); showToast("किराणा स्टोअर अ‍ॅप इन्स्टॉल झाले.", "success"); });
+        if (instBtn) instBtn.addEventListener("click", async () => {
+          const res = await GW_UI.triggerInstall("किराणा स्टोअर अ‍ॅप इन्स्टॉल करा");
+          if (res === "ACCEPTED") { syncCustInst(); showToast("अ‍ॅप इन्स्टॉल झाले.", "success"); }
+          else if (res === "ALREADY_INSTALLED") showToast("अ‍ॅप आधीच इन्स्टॉल आहे.", "info");
+        });
       // Boot Storefront
       updateCustHeaderChip();
       initShopBranding();
