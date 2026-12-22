@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. इथे तुमचा अधिकृत Super Admin Gmail टाका
+    function isSuperAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == "aniltormal@gmail.com"
+      );
+    }
+
+    // 2. दुकान मालक किंवा सुपर अ‍ॅडमिन तपासणी
+    function isShopOwner() {
+      return isSuperAdmin() || (
+        request.auth != null && (
+          request.auth.token.email == "owner@gmail.com" ||
+          (
+            exists(/databases/$(database)/documents/portalState/super_admin) &&
+            get(/databases/$(database)/documents/portalState/super_admin).data.payload.matches('.*"ownerGoogleEmail":"' + request.auth.token.email + '".*')
+          )
+        )
+      );
+    }
+
+    // 3. कोणताही लॉगिन झालेला अधिकृत कर्मचारी (Staff)
+    function isSignedInShopUser() {
+      return isShopOwner() || (
+        request.auth != null &&
+        exists(/databases/$(database)/documents/portalState/staff) &&
+        get(/databases/$(database)/documents/portalState/staff).data.payload.matches('.*"email":"' + request.auth.token.email + '".*"active":true.*')
+      );
+    }
+
+    // Super Admin सेटिंग्ज: सर्वांना वाचता येतात (लॉक/थीम लागू करण्यासाठी), पण बदल फक्त Super Admin करू शकतो!
+    match /portalState/super_admin {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
+    // सार्वजनिक ग्राहक स्टोअर डेटा (दुकानाची माहिती, कॅटेगरी, प्रॉडक्ट्स)
+    match /portalState/{docId} {
+      allow read: if docId in ["shop", "categories", "products", "online_orders", "customers", "cust_ledger"]
+                  || isSignedInShopUser();
+
+      // ग्राहकांना नवीन ऑनलाईन ऑर्डर व स्वतःची नोंदणी करता येते
+      allow write: if isSignedInShopUser()
+                   || (docId in ["online_orders", "customers"]);
+    }
+  }
+}

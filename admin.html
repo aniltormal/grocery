@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="mr" data-theme="light" data-palette="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c831f" />
+  <link rel="manifest" href="./admin-manifest.json" />
+  <title>Super Admin Dashboard | GrampWeb Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <style id="gwCoreCss">
+/* =====================================================================
+   GrampWeb Grocery — Multi-Tone 60-30-10 Theme Core (v13 GitHub Edition)
+   - 60% Crisp Neutral Canvas (Light #f5f6f8 | Dark Blinkit Charcoal #0e1014)
+   - 30% Brand Primary (Fresh Market Green #0c831f)
+   - 10% Multi-Tone Accents (Royal Blue %OFF/Track | Warm Amber Offers | Coral Red Alerts)
+   ===================================================================== */
+:root {
+  /* 60% Clean Neutral Base */
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --bg-subtle: #eef0f4;
+  --border: #e2e6ed;
+  --text-main: #111827;
+  --text-muted: #525d6f;
+
+  /* 30% Brand Primary (Fresh Market Green) */
+  --primary: #0c831f;
+  --primary-mid: #169c2b;
+  --primary-dark: #096618;
+  --primary-soft: #eaf7ec;
+  --primary-border: #b6e3bd;
+
+  /* 10% Distinct Multi-Tone Accents */
+  --info: #2563eb;
+  --info-soft: #eff6ff;
+  --info-border: #bfdbfe;
+
+  --accent: #d97706;
+  --accent-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --accent-soft: #fffbeb;
+  --accent-border: #fde68a;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.06);
+  --shadow-md: 0 12px 28px rgba(17, 24, 39, 0.14);
+  --shadow-glow: 0 8px 22px rgba(12, 131, 31, 0.24);
+  --sidebar-width: 248px;
+  --topbar-height: 58px;
+  --bottom-nav-height: 62px;
+}
+
+[data-theme="dark"] {
+  /* Neutral Deep Charcoal (matches modern quick-commerce dark apps) */
+  --bg-page: #0e1014;
+  --bg-card: #171a21;
+  --bg-subtle: #222630;
+  --border: #2e3442;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+
+  --primary: #22c55e;
+  --primary-mid: #34d399;
+  --primary-dark: #16a34a;
+  --primary-soft: rgba(34, 197, 94, 0.15);
+  --primary-border: rgba(34, 197, 94, 0.36);
+
+  --info: #60a5fa;
+  --info-soft: rgba(59, 130, 246, 0.16);
+  --info-border: rgba(96, 165, 250, 0.36);
+
+  --accent: #fbbf24;
+  --accent-grad: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --accent-soft: rgba(251, 191, 36, 0.14);
+  --accent-border: rgba(251, 191, 36, 0.38);
+
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.4);
+
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 8px 24px rgba(34, 197, 94, 0.24);
+}
+
+/* 6 Harmonized Palettes (Neutral 60% canvas + distinct primary & multi-tone accents) */
+[data-palette="emerald"] {
+  --primary: #0c831f; --primary-mid: #169c2b; --primary-dark: #096618;
+  --primary-soft: #eaf7ec; --primary-border: #b6e3bd; --info: #2563eb; --accent: #d97706;
+}
+[data-theme="dark"][data-palette="emerald"] {
+  --primary: #22c55e; --primary-mid: #34d399; --primary-dark: #15803d;
+  --primary-soft: rgba(34,197,94,0.15); --primary-border: rgba(34,197,94,0.38);
+}
+
+[data-palette="saffron"] {
+  --primary: #ea580c; --primary-mid: #f97316; --primary-dark: #c2410c;
+  --primary-soft: #fff2e8; --primary-border: #fdba74; --info: #0284c7; --accent: #0c831f;
+}
+[data-theme="dark"][data-palette="saffron"] {
+  --primary: #fb923c; --primary-mid: #fdba74; --primary-dark: #ea580c;
+  --primary-soft: rgba(251,146,60,0.16); --primary-border: rgba(251,146,60,0.38);
+}
+
+[data-palette="ocean"] {
+  --primary: #0369a1; --primary-mid: #0284c7; --primary-dark: #075985;
+  --primary-soft: #e0f2fe; --primary-border: #7dd3fc; --info: #7c3aed; --accent: #ea580c;
+}
+[data-theme="dark"][data-palette="ocean"] {
+  --primary: #38bdf8; --primary-mid: #7dd3fc; --primary-dark: #0284c7;
+  --primary-soft: rgba(56,189,248,0.16); --primary-border: rgba(56,189,248,0.38);
+}
+
+[data-palette="royal"] {
+  --primary: #6d28d9; --primary-mid: #7c3aed; --primary-dark: #5b21b6;
+  --primary-soft: #f3efff; --primary-border: #c4b5fd; --info: #2563eb; --accent: #d97706;
+}
+[data-theme="dark"][data-palette="royal"] {
+  --primary: #a78bfa; --primary-mid: #c4b5fd; --primary-dark: #7c3aed;
+  --primary-soft: rgba(167,139,250,0.16); --primary-border: rgba(167,139,250,0.38);
+}
+
+[data-palette="crimson"] {
+  --primary: #be123c; --primary-mid: #e11d48; --primary-dark: #9f1239;
+  --primary-soft: #fff1f2; --primary-border: #fda4af; --info: #2563eb; --accent: #d97706;
+}
+[data-theme="dark"][data-palette="crimson"] {
+  --primary: #fb7185; --primary-mid: #fda4af; --primary-dark: #be123c;
+  --primary-soft: rgba(251,113,133,0.16); --primary-border: rgba(251,113,133,0.38);
+}
+
+[data-palette="teal"] {
+  --primary: #0f766e; --primary-mid: #0d9488; --primary-dark: #115e59;
+  --primary-soft: #e6faf8; --primary-border: #99f6e4; --info: #2563eb; --accent: #d97706;
+}
+[data-theme="dark"][data-palette="teal"] {
+  --primary: #2dd4bf; --primary-mid: #5eead4; --primary-dark: #0f766e;
+  --primary-soft: rgba(45,212,191,0.16); --primary-border: rgba(45,212,191,0.38);
+}
+
+/* Scroll-Safe Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { width: 100%; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body {
+  width: 100%; max-width: 100%; overflow-x: clip;
+  min-height: 100svh; min-height: 100dvh; touch-action: pan-y;
+  font-family: 'Mukta', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page); color: var(--text-main); line-height: 1.42;
+}
+
+button, a, .nav-item, .bnav-btn, .pnav-btn, .topbar, .store-header,
+.compact-kpi, .pos-tile, .collage-card, .sub-tab-btn, .chip, .palette-card {
+  user-select: none; -webkit-user-select: none;
+}
+button, input, select, textarea { font-family: inherit; }
+input, select, textarea { user-select: text; -webkit-user-select: text; }
+.hidden { display: none !important; }
+
+.ico-svg {
+  display: inline-block; vertical-align: middle; flex-shrink: 0;
+  stroke: currentColor; fill: none; stroke-width: 1.95;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ico-svg-solid { display: inline-block; vertical-align: middle; flex-shrink: 0; fill: currentColor; stroke: none; }
+
+.monogram-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; font-weight: 700;
+  color: var(--primary-dark);
+  background: linear-gradient(145deg, var(--primary-soft) 0%, var(--info-soft) 100%);
+  letter-spacing: -0.2px; line-height: 1;
+}
+[data-theme="dark"] .monogram-tile { color: var(--primary-mid); background: linear-gradient(145deg, var(--bg-subtle) 0%, #232834 100%); }
+
+/* Forms & Buttons */
+.form-group { margin-bottom: 11px; }
+.form-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
+
+input, select, textarea {
+  width: 100%; max-width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 14.5px; color: var(--text-main); background: var(--bg-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea {
+  background: #101217; color: var(--text-main); border-color: var(--border);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--info); box-shadow: 0 0 0 3px var(--info-soft); }
+input:disabled, select:disabled, textarea:disabled { background: var(--bg-subtle); color: var(--text-muted); }
+
+.input-with-btn { display: flex; gap: 6px; width: 100%; }
+.input-with-btn input { flex: 1; min-width: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 13px; border-radius: var(--radius-sm); border: 1.5px solid transparent;
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none;
+  transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-full { width: 100%; }
+.btn-primary { background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 4px 12px rgba(12,131,31,0.22); }
+.btn-primary:hover { filter: brightness(1.04); }
+.btn-outline { background: var(--bg-card); color: var(--text-main); border-color: var(--border); }
+.btn-outline:hover { background: var(--bg-subtle); border-color: var(--info-border); }
+.btn-danger { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: #fff; }
+.btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+.btn-info-soft { background: var(--info-soft); color: var(--info); border-color: var(--info-border); }
+.btn-accent-soft { background: var(--accent-soft); color: #92400e; border-color: var(--accent-border); }
+[data-theme="dark"] .btn-accent-soft { color: #fbbf24; }
+.btn-wa { background: #dcfce7; color: #166534; border-color: #86efac; }
+[data-theme="dark"] .btn-wa { background: rgba(34,197,94,0.16); color: #4ade80; border-color: rgba(34,197,94,0.35); }
+.btn-sm { padding: 6px 10px; font-size: 13px; }
+.btn-xs { padding: 4px 8px; font-size: 12px; }
+
+.btn-google-auth {
+  width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 11px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: #fff; color: #111827; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm);
+}
+.btn-google-auth:hover { background: #f8fafc; border-color: var(--info); }
+.chrome-auth-notice { background: var(--info-soft); border: 1.5px dashed var(--info); color: var(--text-main); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px; text-align: center; }
+.auth-divider { display: flex; align-items: center; gap: 8px; margin: 13px 0; font-size: 12px; color: var(--text-muted); }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pill-green { background: var(--primary-soft); color: var(--primary-dark); }
+[data-theme="dark"] .pill-green { color: #4ade80; }
+.pill-amber { background: var(--accent-soft); color: #92400e; }
+[data-theme="dark"] .pill-amber { color: #fbbf24; }
+.pill-red { background: var(--danger-soft); color: var(--danger); }
+.pill-blue { background: var(--info-soft); color: var(--info); }
+.pill-gray { background: var(--bg-subtle); color: var(--text-muted); }
+
+/* Palette Picker & Suspend Overlay */
+.palette-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.palette-card { border: 2px solid var(--border); background: var(--bg-card); color: var(--text-main); border-radius: 12px; padding: 9px 7px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; }
+.palette-card.active { border-color: var(--primary); background: var(--primary-soft); }
+.palette-dots { display: flex; gap: 4px; }
+.p-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.14); }
+
+.suspend-overlay { position: fixed; inset: 0; z-index: 500; background: var(--bg-page); display: flex; align-items: center; justify-content: center; padding: 20px 16px; }
+.suspend-card { width: 100%; max-width: 420px; background: var(--bg-card); border: 2px solid var(--danger); border-radius: 18px; padding: 24px 20px; text-align: center; box-shadow: var(--shadow-md); }
+
+/* Scroll-Safe In-App Modals */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(14,16,20,0.62); backdrop-filter: blur(3px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 12px; overscroll-behavior: contain; }
+.modal-card { width: 100%; max-width: 500px; max-height: 90dvh; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden; }
+.modal-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+.modal-header h3 { font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.modal-close { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.modal-body { padding: 14px 16px; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+.modal-footer { padding: 11px 16px; border-top: 1px solid var(--border); background: var(--bg-page); display: flex; justify-content: flex-end; gap: 8px; flex-shrink: 0; }
+
+/* Bottom-Sheet Confirm Modal */
+.gw-confirm-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(14,16,20,0.68); backdrop-filter: blur(2px); display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+.gw-confirm-sheet { width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 18px 16px; box-shadow: var(--shadow-md); }
+.gw-confirm-sheet h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+.gw-confirm-sheet p { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.45; }
+.gw-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.load-more-wrap { grid-column: 1 / -1; text-align: center; padding: 10px 0 4px; }
+
+.toast-container { position: fixed; top: 12px; right: 12px; z-index: 999; display: flex; flex-direction: column; gap: 6px; max-width: 330px; pointer-events: none; }
+.toast { padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: #fff; box-shadow: var(--shadow-md); }
+.toast-success { background: linear-gradient(135deg, var(--primary-mid), var(--primary-dark)); }
+.toast-error { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.toast-info { background: #1e293b; }
+
+.bento-hero, .floating-checkout-bar, .floating-cart-bar, .pl-highlight-box {
+  background: linear-gradient(135deg, var(--primary-mid) 0%, var(--primary-dark) 100%) !important;
+  box-shadow: var(--shadow-glow) !important;
+}
+.pl-highlight-box.is-loss { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%) !important; }
+.fcb-btn, .fcb-go-btn { color: var(--primary-dark) !important; }
+
+@media (max-width: 768px) {
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal-card { max-height: 92dvh; border-radius: 18px 18px 0 0; }
+  .toast-container { left: 10px; right: 10px; max-width: none; }
+}
+@media (min-width: 769px) { .gw-confirm-backdrop { align-items: center; } }
+
+  </style>
+  <style>
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px 14px; background: linear-gradient(155deg, var(--primary-soft) 0%, var(--bg-page) 60%); }
+    .login-card { width: 100%; max-width: 400px; background: var(--bg-card); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 18px; padding: 26px 20px 22px; box-shadow: var(--shadow-md); position: relative; }
+    .shield-ico { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 9px 14px; }
+    .topbar-inner { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-sq { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 14px 12px 36px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
+    .card-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .card-title { font-size: 16px; font-weight: 700; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .kpi-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; box-shadow: var(--shadow-sm); }
+    .kpi-box span { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .kpi-box strong { display: block; font-size: 18px; font-weight: 700; margin-top: 2px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-main); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg-page); margin-bottom: 10px; }
+    .switch-row.active-on { border-color: var(--primary-border); background: var(--primary-soft); }
+    .switch-row.active-off { border-color: var(--danger); background: var(--danger-soft); }
+    .toggle-switch { position: relative; width: 52px; height: 28px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #94a3b8; border-radius: 99px; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .toggle-switch input:checked + .slider { background: var(--primary); }
+    .toggle-switch input:checked + .slider:before { transform: translateX(24px); }
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script>
+    window.__gwInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__gwInstallPrompt = e;
+      window.dispatchEvent(new CustomEvent("gw-install-ready"));
+    });
+    window.addEventListener("appinstalled", function () {
+      window.__gwInstallPrompt = null;
+      window.dispatchEvent(new CustomEvent("gw-app-installed"));
+    });
+  </script>
+</head>
+<body>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- =========================================================
+       SUPER ADMIN LOGIN SCREEN
+       ========================================================= -->
+  <section id="saLoginView" class="login-wrap">
+    <main class="login-card">
+      <button type="button" class="icon-btn sa-theme-btn" style="position:absolute; top:14px; right:14px;" title="डार्क / लाईट थीम"><svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <div style="text-align:center; margin-bottom:18px;">
+        <div class="shield-ico"><svg class="ico-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"/></svg></div>
+        <h1 style="font-size:22px;">Super Admin Panel</h1>
+        <p style="font-size:13.5px; color:var(--text-muted);">GrampWeb Solutions</p>
+      </div>
+
+      <div id="saChromeNotice" class="chrome-auth-notice hidden">
+        <div style="margin-bottom:7px; font-weight:600;">Super Admin Google लॉगिनसाठी Chrome मध्ये उघडून लॉगिन करा — त्यानंतर आपोआप अ‍ॅपमध्ये Redirect होईल.</div>
+        <button type="button" id="btnSaOpenChromeLogin" class="btn btn-primary btn-sm btn-full"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/></svg> Chrome मध्ये लॉगिन करा</button>
+      </div>
+
+      <button type="button" id="btnSaGoogleLogin" class="btn-google-auth">
+        <svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Google खात्याने Super Admin लॉगिन</span>
+      </button>
+      <div id="saGoogleHint" style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:6px;">
+        फक्त अधिकृत Super Admin Gmail लाच प्रवेश मिळेल.
+      </div>
+
+      <!-- Offline Demo Fallback (Hidden automatically once Firebase config.js is configured!) -->
+      <div id="saLocalDemoWrap">
+        <div class="auth-divider"><span>किंवा ऑफलाईन चाचणी</span></div>
+        <form id="saLoginForm">
+          <div class="form-group">
+            <label for="saEmailInput">Super Admin ईमेल</label>
+            <input type="email" id="saEmailInput" placeholder="admin@grampweb.in" required />
+          </div>
+          <div class="form-group">
+            <label for="saPassInput">मास्टर पासवर्ड</label>
+            <input type="password" id="saPassInput" placeholder="पासवर्ड टाका" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">चाचणी Super Admin लॉगिन</button>
+        </form>
+
+        <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--bg-subtle); display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px;">
+          <div>
+            <strong>चाचणी Super Admin:</strong><br />
+            <span style="color:var(--text-muted);">admin@grampweb.in / admin123</span>
+          </div>
+          <button type="button" id="btnSaDemoFill" class="btn btn-outline btn-sm">ऑटो भरा</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:12px;">
+        <a href="./index.html" class="btn btn-outline btn-sm"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> ग्राहक स्टोअर</a>
+        <a href="./store.html" class="btn btn-outline btn-sm"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg> दुकान पॅनल</a>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       SUPER ADMIN MAIN DASHBOARD
+       ========================================================= -->
+  <div id="saAppView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div class="brand-sq"><svg class="ico-svg" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"/></svg></div>
+          <div style="min-width:0;">
+            <strong style="font-size:16px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">GrampWeb Super Admin</strong>
+            <span id="saHdrShopSub" style="font-size:12px; color:var(--text-muted);">मास्टर नियंत्रण</span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <a href="./index.html" class="btn btn-outline btn-xs">ग्राहक</a>
+          <a href="./store.html" class="btn btn-outline btn-xs">दुकान</a>
+          <button type="button" id="btnInstallAdminApp" class="icon-btn" title="अ‍ॅप इन्स्टॉल करा"><svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/></svg></button>
+          <button type="button" class="icon-btn sa-theme-btn" title="डार्क / लाईट थीम"><svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          <button type="button" id="btnSaLogout" class="btn btn-danger btn-xs">बाहेर पडा</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- LIVE SHOP MONITORING KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span>दुकान अ‍ॅक्सेस स्थिती</span>
+          <strong id="kpiShopStatus">चालू</strong>
+        </div>
+        <div class="kpi-box">
+          <span>एकूण विक्री (सर्व बिले)</span>
+          <strong id="kpiTotalSales" style="color:var(--primary);">₹ 0</strong>
+        </div>
+        <div class="kpi-box">
+          <span>प्रॉडक्ट्स / ग्राहक</span>
+          <strong id="kpiProdCust">0 / 0</strong>
+        </div>
+        <div class="kpi-box">
+          <span>ऑनलाईन ऑर्डर्स</span>
+          <strong id="kpiOrders" style="color:var(--info);">0</strong>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- SECTION 1: ACCESS CONTROL (ON / OFF) -->
+        <section class="card">
+          <div class="card-hdr">
+            <h2 class="card-title">१. किराणा मालक व स्टोअर अ‍ॅक्सेस नियंत्रण</h2>
+            <span id="accessSummaryPill" class="pill pill-green">सक्रिय</span>
+          </div>
+
+          <div id="shopAccessRow" class="switch-row active-on">
+            <div>
+              <strong style="font-size:15px; display:block;">दुकान मालक पॅनल</strong>
+              <small style="color:var(--text-muted);">बंद केल्यास दुकानदार व कर्मचारी लॉगिन/वापर करू शकणार नाहीत.</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkShopAccess" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div id="custAccessRow" class="switch-row active-on">
+            <div>
+              <strong style="font-size:15px; display:block;">ग्राहक ऑनलाईन स्टोअर (`index.html`)</strong>
+              <small style="color:var(--text-muted);">बंद केल्यास ग्राहकांना "स्टोअर तात्पुरते बंद आहे" संदेश दिसेल.</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkCustAccess" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="saPlanValidInput">सेवा वैधता तारीख</label>
+              <input type="date" id="saPlanValidInput" />
+            </div>
+            <div class="form-group">
+              <label>झटपट मुदतवाढ</label>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="btnExtend30" class="btn btn-outline btn-sm" style="flex:1;">+३० दिवस</button>
+                <button type="button" id="btnExtend365" class="btn btn-outline btn-sm" style="flex:1;">+१ वर्ष</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="saSuspendMsgInput">अ‍ॅक्सेस बंद असतानाचा संदेश</label>
+            <textarea id="saSuspendMsgInput" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="saOwnerEmailInput">अधिकृत दुकान मालक Gmail (store.html Google Login साठी) *</label>
+            <input type="email" id="saOwnerEmailInput" placeholder="उदा. shopowner@gmail.com" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="saSupportNameInput">सपोर्ट / कंपनी नाव</label>
+              <input type="text" id="saSupportNameInput" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="saSupportMobileInput">सपोर्ट WhatsApp मोबाईल</label>
+              <input type="tel" id="saSupportMobileInput" maxlength="10" />
+            </div>
+          </div>
+
+          <button type="button" id="btnSaveAccessControl" class="btn btn-primary btn-full" style="margin-top:12px;">अ‍ॅक्सेस सेव्ह करा</button>
+        </section>
+
+        <!-- SECTION 2: 6 PORTAL COLOR THEMES -->
+        <section class="card">
+          <div class="card-hdr">
+            <h2 class="card-title">२. पोर्टल थीम मॅनेजर (६ रंग थीम्स)</h2>
+            <span id="activeThemePill" class="pill pill-green">किराणा हिरवा</span>
+          </div>
+          
+
+          <div id="saPaletteGrid" class="palette-grid" style="margin-bottom:12px;"></div>
+
+          <div id="themeSwitchRow" class="switch-row active-off" style="margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14px; display:block;">दुकानदार व ग्राहकांना थीम निवड द्या</strong>
+              <small style="color:var(--text-muted);">बंद (लॉक) केल्यास ग्राहक (`index.html`) व दुकानदार (`store.html`) यांना थीम बटण अजिबात दिसणार नाही.</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="chkAllowThemeSwitch" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btnForceLight" class="btn btn-outline btn-sm" style="flex:1;"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> लाईट</button>
+            <button type="button" id="btnForceDark" class="btn btn-outline btn-sm" style="flex:1;"><svg class="ico-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> डार्क</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 3: LOCKED PRIMARY SHOP SETUP (UNEDITABLE BY SHOPKEEPER!) -->
+      <section class="card" style="border-color:var(--primary-border);">
+        <div class="card-hdr">
+          <div>
+            <h2 class="card-title">३. दुकानाची प्राथमिक सेटअप </h2>
+            
+          </div>
+          <span id="primaryLockStatusPill" class="pill pill-red">लॉक सुरू</span>
+        </div>
+
+        <div class="switch-row active-on" style="margin-bottom:14px;">
+          <div>
+            <strong style="font-size:14.5px; display:block;">प्राथमिक माहिती लॉक ठेवा</strong>
+            <small style="color:var(--text-muted);">दुकानाचे नाव, मालक, मोबाईल, पत्ता, GST/GSTIN व बिल प्रीफिक्स फक्त Super Admin बदलू शकेल.</small>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="chkPrimaryLock" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <form id="saPrimarySetupForm">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="saShopName">दुकानाचे अधिकृत नाव *</label>
+              <input type="text" id="saShopName" required />
+            </div>
+            <div class="form-group">
+              <label for="saOwnerName">मालकाचे अधिकृत नाव *</label>
+              <input type="text" id="saOwnerName" required />
+            </div>
+            <div class="form-group">
+              <label for="saShopMobile">नोंदणीकृत मोबाईल (१० अंकी) *</label>
+              <input type="tel" id="saShopMobile" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="saShopCity">गाव / शहर *</label>
+              <input type="text" id="saShopCity" required />
+            </div>
+            <div class="form-group">
+              <label for="saShopAddress">दुकानाचा पूर्ण पत्ता *</label>
+              <input type="text" id="saShopAddress" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="saBillingType">बिलिंग प्रकार</label>
+              <select id="saBillingType">
+                <option value="GST">GST नोंदणीकृत दुकान</option>
+                <option value="NON_GST">Non-GST दुकान</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="saGstin">GSTIN नंबर (१५ अंकी)</label>
+              <input type="text" id="saGstin" maxlength="15" style="text-transform:uppercase;" placeholder="27AAACG1234F1Z5" />
+            </div>
+            <div class="form-group">
+              <label for="saFssai">FSSAI लायसन्स नंबर (१४ अंकी)</label>
+              <input type="text" id="saFssai" maxlength="20" placeholder="11526033000108" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="saInvoicePrefix">बिल प्रीफिक्स व आर्थिक वर्ष</label>
+              <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:6px;">
+                <input type="text" id="saInvoicePrefix" maxlength="6" placeholder="INV" required />
+                <input type="text" id="saCurrentFY" placeholder="2026-27" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>दुकानाचा लोगो (बिलाच्या वर छापण्यासाठी — ऐच्छिक)</label>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div id="saLogoPreview" style="width:44px; height:44px; border-radius:8px; border:1px solid var(--border); background:var(--bg-subtle); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; font-size:20px;"><svg class="ico-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></div>
+                <input type="file" id="saLogoFile" accept="image/*" style="padding:5px; font-size:12px;" />
+                <button type="button" id="btnSaClearLogo" class="btn btn-outline btn-xs hidden">काढा</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="saStoreUrl">ग्राहक ऑनलाईन पोर्टल लिंक (बिलावर छापण्यासाठी)</label>
+              <input type="text" id="saStoreUrl" placeholder="उदा. https://dukan.grampweb.in" />
+            </div>
+            <div class="form-group">
+              <label for="saBillCredit">बिलावरील कायमस्वरूपी क्रेडिट</label>
+              <input type="text" id="saBillCredit" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="padding:11px; font-size:15.5px;">प्राथमिक सेटअप सेव्ह करा</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="./config.js"></script>
+  <script id="gwAppUiJs">
+/* =====================================================================
+   GrampWeb Grocery — Native App UI Kit (app-ui.js)
+   1. Uniform Monochrome SVG Icons (Zero Emojis)
+   2. Smart 2-Akshara Marathi Monogram Badges
+   3. In-App Bottom-Sheet Confirm Modal (Replaces Browser confirm/alert)
+   4. Subtle Haptic Touch Feedback
+   5. Pure-JS Offline QR Code Engine (ISO/IEC 18004, Byte Mode, ECC M)
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const ICON_PATHS = {
+    home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/>',
+    dashboard: '<rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/>',
+    bill: '<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+    box: '<path d="M12 2l9 4.5v11L12 22l-9-4.5v-11L12 2z"/><path d="M12 11l9-4.5M12 11v11M12 11L3 6.5"/>',
+    book: '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+    truck: '<rect x="1" y="4" width="14" height="11" rx="1.5"/><path d="M15 8h4l3 3v4h-7V8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/>',
+    wallet: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h6"/><circle cx="16.5" cy="12" r="1"/>',
+    chart: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M20 16v-3"/>',
+    orders: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    printer: '<path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+    bluetooth: '<path d="M6.5 6.5l11 11L12 22V2l5.5 4.5-11 11"/>',
+    usb: '<circle cx="10" cy="7" r="1.5"/><circle cx="4" cy="20" r="1.5"/><path d="M4.7 19.3L19 5"/><path d="M21 3l-3 1 2 2 1-3z"/><path d="M9.3 7.7L7 10l3 3"/><path d="M14 10l3 3-2 2"/>',
+    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+    mic: '<rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>',
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+    palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.3 0 2-1 2-2 0-.6-.2-1.1-.5-1.5-.3-.4-.5-.9-.5-1.5a2 2 0 0 1 2-2h2.5A4.5 4.5 0 0 0 22 10.5C22 5.8 17.5 2 12 2z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6 8-6s8 2.2 8 6"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    whatsapp: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+    pin: '<path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.6"/>',
+    shield: '<path d="M12 2l8 4v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V6l8-4z"/>',
+    shop: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    x: '<path d="M18 6L6 18M6 6l12 12"/>',
+    alert: '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2"/>',
+    repeat: '<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    refresh: '<path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>',
+    barcode: '<path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>',
+    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+    menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+    install: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 8v6M9.5 11.5L12 14l2.5-2.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18 13 13 0 0 1 0-18z"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L9.1 10.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"/>',
+    star: '<polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/>',
+    instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    youtube: '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+    whatsappBrand: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path d="M9.2 8.7c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.6.1-.9.5-.3.4-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.4.2-.7.1-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9z" fill="currentColor" stroke="none"/>',
+    flash: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+  };
+
+  function icon(name, size) {
+    const s = size || 18;
+    const p = ICON_PATHS[name] || ICON_PATHS.box;
+    return `<svg class="ico-svg" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  }
+
+  // Extract 2 clean Devanagari/Latin aksharas (keeping matras/combining marks intact!)
+  function monogram(name) {
+    const clean = String(name || "मा").trim().replace(/^[^\u0900-\u097FA-Za-z0-9]+/, "");
+    if (!clean) return "मा";
+    const clusters = [];
+    let i = 0;
+    while (i < clean.length && clusters.length < 2) {
+      if (/\s/.test(clean[i])) { i++; continue; }
+      let cluster = clean[i++];
+      while (i < clean.length && /[\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962-\u0963\u200D]/.test(clean[i])) {
+        const ch = clean[i++];
+        cluster += ch;
+        // If halant (virama), include next consonant + its matra in the same akshara
+        if (ch === "\u094D" && i < clean.length && /[\u0915-\u0939]/.test(clean[i])) {
+          cluster += clean[i++];
+        }
+      }
+      clusters.push(cluster);
+    }
+    return clusters.join("") || "मा";
+  }
+
+  function monogramTile(name, fontSize) {
+    const txt = monogram(name);
+    const fs = fontSize ? ` style="font-size:${fontSize}px;"` : "";
+    return `<span class="monogram-tile"${fs}>${txt.replace(/[<>&]/g, "")}</span>`;
+  }
+
+  function haptic(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms || 15); } catch (e) {}
+  }
+
+  // Native In-App Bottom-Sheet Confirmation Modal
+  function confirmDialog({ title, message, okText, cancelText, danger } = {}) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById("gwConfirmBackdrop");
+      if (existing) existing.remove();
+
+      const backdrop = document.createElement("div");
+      backdrop.id = "gwConfirmBackdrop";
+      backdrop.className = "gw-confirm-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+
+      const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+      backdrop.innerHTML = `
+        <div class="gw-confirm-sheet">
+          <h4>${safe(title || "खात्री करा")}</h4>
+          <p>${safe(message || "")}</p>
+          <div class="gw-confirm-actions">
+            <button type="button" id="gwConfCancel" class="btn btn-outline">${safe(cancelText || "नाही, मागे जा")}</button>
+            <button type="button" id="gwConfOk" class="btn ${danger ? "btn-danger" : "btn-primary"}">${safe(okText || "होय")}</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const finish = (val) => {
+        backdrop.remove();
+        resolve(val);
+      };
+      backdrop.querySelector("#gwConfCancel").addEventListener("click", () => finish(false));
+      backdrop.querySelector("#gwConfOk").addEventListener("click", () => { haptic(12); finish(true); });
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) finish(false); });
+    });
+  }
+
+  /* ===================================================================
+     PURE-JS OFFLINE QR CODE GENERATOR (ISO/IEC 18004, Byte Mode, ECC M)
+     Zero network dependency — instant rendering for UPI QR!
+     =================================================================== */
+  const QR_M_SPECS = [
+    null,
+    [1, 26, 10, 1, 16, 0, 0],
+    [2, 44, 16, 1, 28, 0, 0],
+    [3, 70, 26, 1, 44, 0, 0],
+    [4, 100, 18, 2, 32, 0, 0],
+    [5, 134, 24, 2, 43, 0, 0],
+    [6, 172, 16, 4, 27, 0, 0],
+    [7, 196, 18, 4, 31, 0, 0],
+    [8, 242, 22, 2, 38, 2, 39]
+  ];
+  const ALIGN_POS = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42]];
+
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  (function initGF() {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11D;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  })();
+
+  function gfMul(a, b) {
+    return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsEncode(data, ecLen) {
+    let gen = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const nxt = new Array(gen.length + 1).fill(0);
+      const f = GF_EXP[i];
+      for (let j = 0; j < gen.length; j++) {
+        nxt[j] ^= gen[j];
+        nxt[j + 1] ^= gfMul(gen[j], f);
+      }
+      gen = nxt;
+    }
+    const rem = data.concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const coef = rem[i];
+      if (coef !== 0) {
+        for (let j = 1; j < gen.length; j++) rem[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    return rem.slice(data.length);
+  }
+
+  function generateQrMatrix(text) {
+    const raw = new TextEncoder().encode(String(text || ""));
+    let ver = 0;
+    for (let v = 1; v < QR_M_SPECS.length; v++) {
+      const sp = QR_M_SPECS[v];
+      if (raw.length + 2 <= sp[3] * sp[4] + sp[5] * sp[6]) { ver = v; break; }
+    }
+    if (!ver) ver = QR_M_SPECS.length - 1;
+    const [, , ecLen, g1b, g1d, g2b, g2d] = QR_M_SPECS[ver];
+    const dataCap = g1b * g1d + g2b * g2d;
+
+    const bits = [];
+    const putBits = (val, n) => { for (let k = n - 1; k >= 0; k--) bits.push((val >> k) & 1); };
+    putBits(0b0100, 4);
+    putBits(Math.min(raw.length, dataCap - 2), 8);
+    for (let i = 0; i < Math.min(raw.length, dataCap - 2); i++) putBits(raw[i], 8);
+    putBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      codewords.push(b);
+    }
+    const padBytes = [0xEC, 0x11];
+    for (let p = 0; codewords.length < dataCap; p++) codewords.push(padBytes[p & 1]);
+
+    const blocksD = [], blocksE = [];
+    let pos = 0;
+    for (let i = 0; i < g1b; i++) { const blk = codewords.slice(pos, pos + g1d); pos += g1d; blocksD.push(blk); blocksE.push(rsEncode(blk, ecLen)); }
+    for (let i = 0; i < g2b; i++) { const blk = codewords.slice(pos, pos + g2d); pos += g2d; blocksD.push(blk); blocksE.push(rsEncode(blk, ecLen)); }
+
+    const finalCw = [];
+    const maxD = Math.max(...blocksD.map((b) => b.length));
+    for (let i = 0; i < maxD; i++) blocksD.forEach((b) => { if (i < b.length) finalCw.push(b[i]); });
+    for (let i = 0; i < ecLen; i++) blocksE.forEach((b) => finalCw.push(b[i]));
+
+    const size = ver * 4 + 17;
+    const mat = Array.from({ length: size }, () => new Uint8Array(size));
+    const func = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = val ? 1 : 0; func[r][c] = 1; }
+    };
+
+    [[0, 0], [0, size - 7], [size - 7, 0]].forEach(([fr, fc]) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inO = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const onB = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inI = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setFunc(fr + dr, fc + dc, inO && (onB || inI));
+        }
+      }
+    });
+
+    for (let i = 8; i < size - 8; i++) { setFunc(6, i, i % 2 === 0); setFunc(i, 6, i % 2 === 0); }
+
+    const ap = ALIGN_POS[ver];
+    ap.forEach((r0) => ap.forEach((c0) => {
+      if (func[r0][c0]) return;
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) setFunc(r0 + dr, c0 + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+    }));
+
+    setFunc(size - 8, 8, true);
+    for (let i = 0; i < 9; i++) { if (!func[8][i]) setFunc(8, i, false); if (!func[i][8]) setFunc(i, 8, false); }
+    for (let i = 0; i < 8; i++) { setFunc(8, size - 1 - i, false); setFunc(size - 1 - i, 8, false); }
+
+    if (ver >= 7) {
+      let vRem = ver;
+      for (let i = 0; i < 12; i++) vRem = (vRem << 1) ^ ((vRem >> 11) * 0x1F25);
+      const vBits = (ver << 12) | vRem;
+      for (let i = 0; i < 18; i++) {
+        const bit = (vBits >> i) & 1;
+        const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+        setFunc(a, b, bit); setFunc(b, a, bit);
+      }
+    }
+
+    const bitStream = [];
+    finalCw.forEach((cw) => { for (let k = 7; k >= 0; k--) bitStream.push((cw >> k) & 1); });
+    let bi = 0, upward = true;
+    for (let c = size - 1; c > 0; c -= 2) {
+      if (c === 6) c--;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? (size - 1 - step) : step;
+        for (let dc = 0; dc >= -1; dc--) {
+          const cc = c + dc;
+          if (!func[r][cc]) {
+            const b = bi < bitStream.length ? bitStream[bi++] : 0;
+            mat[r][cc] = b ^ (((r + cc) % 2 === 0) ? 1 : 0);
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    const fmtBits = 0x5412; // ECC M (00) + Mask 0 (000) -> BCH(15,5) ^ 0x5412
+    for (let i = 0; i < 6; i++) mat[i][8] = (fmtBits >> i) & 1;
+    mat[7][8] = (fmtBits >> 6) & 1;
+    mat[8][8] = (fmtBits >> 7) & 1;
+    mat[8][7] = (fmtBits >> 8) & 1;
+    for (let i = 9; i < 15; i++) mat[8][14 - i] = (fmtBits >> i) & 1;
+    for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = (fmtBits >> i) & 1;
+    for (let i = 8; i < 15; i++) mat[size - 15 + i][8] = (fmtBits >> i) & 1;
+
+    return mat;
+  }
+
+  function qrDataUrl(text, pixelSize) {
+    const mat = generateQrMatrix(text);
+    const sz = mat.length;
+    const quiet = 3;
+    const totalMods = sz + quiet * 2;
+    const scale = Math.max(3, Math.floor((pixelSize || 240) / totalMods));
+    const dim = totalMods * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = dim;
+    canvas.height = dim;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, dim, dim);
+    ctx.fillStyle = "#000000";
+    for (let r = 0; r < sz; r++) {
+      for (let c = 0; c < sz; c++) {
+        if (mat[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+    return canvas.toDataURL("image/png");
+  }
+
+  function isStandalonePwaMode() {
+    return (
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function showInstallGuideSheet(appLabel) {
+    const existing = document.getElementById("gwConfirmBackdrop");
+    if (existing) existing.remove();
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent || "");
+    const backdrop = document.createElement("div");
+    backdrop.id = "gwConfirmBackdrop";
+    backdrop.className = "gw-confirm-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    const safe = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+    const stepsHtml = isIos
+      ? "1. तळाच्या <strong>Share</strong> बटनावर टॅप करा.<br />2. खाली स्क्रोल करून <strong>Add to Home Screen</strong> निवडा."
+      : "1. Chrome च्या वर उजव्या कोपऱ्यातील <strong>⋮ (तीन टिंब)</strong> मेनू उघडा.<br />2. <strong>Install app</strong> किंवा <strong>Add to Home screen</strong> वर टॅप करा.<br />3. त्यानंतर <strong>Install</strong> दाबा — अ‍ॅप होम स्क्रीनवर येईल.";
+
+    backdrop.innerHTML = `
+      <div class="gw-confirm-sheet">
+        <h4>${safe(appLabel || "अ‍ॅप इन्स्टॉल करा")}</h4>
+        <p style="margin-bottom:14px; line-height:1.6;">${stepsHtml}</p>
+        <button type="button" id="gwConfCancel" class="btn btn-primary btn-full">समजले</button>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    const close = () => backdrop.remove();
+    backdrop.querySelector("#gwConfCancel").addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+  }
+
+  async function triggerInstall(appLabel) {
+    if (isStandalonePwaMode()) return "ALREADY_INSTALLED";
+    if (window.__gwInstallPrompt) {
+      try {
+        const evt = window.__gwInstallPrompt;
+        evt.prompt();
+        const choice = await evt.userChoice;
+        window.__gwInstallPrompt = null;
+        return choice && choice.outcome === "accepted" ? "ACCEPTED" : "DISMISSED";
+      } catch (e) {}
+    }
+    showInstallGuideSheet(appLabel);
+    return "GUIDE";
+  }
+
+  if ((location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  }
+
+  window.GW_UI = { icon, monogram, monogramTile, haptic, confirm: confirmDialog, qrDataUrl, qrMatrix: generateQrMatrix, isStandalonePwaMode, triggerInstall };
+})();
+
+  </script>
+  <script type="module" src="./cloud-bridge.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const mem = {};
+      const safeStore = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } if (window.GW_CLOUD) window.GW_CLOUD.syncKeyToCloud(k, v); },
+        remove(k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+
+      const KEYS = {
+        SA_SESSION: "gw_s5_sa_session",
+        SUPER_ADMIN: "gw_s5_super_admin",
+        THEME: "gw_s5_theme",
+        PALETTE: "gw_s5_palette",
+        SHOP: "gw_s5_shop",
+        PRODUCTS: "gw_s5_products",
+        CUSTOMERS: "gw_s5_customers",
+        SALES: "gw_s5_sales",
+        ONLINE_ORDERS: "gw_s5_online_orders"
+      };
+
+      const DEFAULT_SUPER_ADMIN = {
+        shopAccessEnabled: true,
+        customerStoreEnabled: true,
+        suspendMessage: "तुमचे दुकान पॅनल तात्पुरते बंद केले आहे. नूतनीकरण किंवा मदतीसाठी GrampWeb Solutions शी संपर्क साधा.",
+        supportMobile: "9876543210",
+        ownerGoogleEmail: "owner@gmail.com",
+        supportName: "Anil B Tormal (GrampWeb Solutions)",
+        planValidUntil: "2027-12-31",
+        primarySetupLocked: true,
+        portalTheme: "emerald",
+        allowShopThemeSwitch: false,
+        billCreditLine: "design by Anil B Tormal (GrampWeb Solutions)"
+      };
+
+      const DEFAULT_SHOP = {
+        shopName: "श्री गणेश किराणा स्टोअर्स",
+        ownerName: "राजेश देशमुख",
+        mobile: "9876543210",
+        city: "अकोले, जि. अहिल्यानगर",
+        address: "मेन रोड, बाजार पेठ, बस स्थानकासमोर",
+        billingType: "GST",
+        gstin: "27AAACG1234F1Z5",
+        fssaiNo: "11526033000108",
+        storeWebsiteUrl: "https://grampweb.in/grocery",
+        shopLogo: "",
+        currentFY: "2026-27",
+        invoicePrefix: "INV"
+      };
+
+      const PORTAL_PALETTES = [
+        { id: "emerald", name: "किराणा हिरवा", sub: "Classic Green", c1: "#15803d", c2: "#dcfce7", c3: "#d97706" },
+        { id: "saffron", name: "भगवा उत्सव", sub: "Royal Saffron", c1: "#ea580c", c2: "#ffedd5", c3: "#b45309" },
+        { id: "ocean", name: "सागर निळा", sub: "Ocean Blue", c1: "#0369a1", c2: "#e0f2fe", c3: "#0d9488" },
+        { id: "royal", name: "शाही जांभळा", sub: "Royal Violet", c1: "#7c3aed", c2: "#ede9fe", c3: "#db2777" },
+        { id: "crimson", name: "रूबी लाल", sub: "Festive Ruby", c1: "#be123c", c2: "#ffe4e6", c3: "#d97706" },
+        { id: "teal", name: "मोरपंखी टील", sub: "Peacock Teal", c1: "#0f766e", c2: "#ccfbf1", c3: "#ca8a04" }
+      ];
+
+      function loadJson(k, fb) {
+        const r = safeStore.get(k);
+        if (!r) return JSON.parse(JSON.stringify(fb));
+        try { return JSON.parse(r); } catch (e) { return JSON.parse(JSON.stringify(fb)); }
+      }
+
+      const getSA = () => ({ ...DEFAULT_SUPER_ADMIN, ...loadJson(KEYS.SUPER_ADMIN, DEFAULT_SUPER_ADMIN) });
+      const saveSA = (d) => { const n = { ...getSA(), ...d }; safeStore.set(KEYS.SUPER_ADMIN, JSON.stringify(n)); return n; };
+      const getShop = () => ({ ...DEFAULT_SHOP, ...loadJson(KEYS.SHOP, DEFAULT_SHOP) });
+      const saveShop = (d) => { const n = { ...getShop(), ...d }; safeStore.set(KEYS.SHOP, JSON.stringify(n)); return n; };
+
+      function formatINRShort(n) {
+        return "₹ " + Math.round(Number(n || 0)).toLocaleString("en-IN");
+      }
+
+      function showToast(msg, type) {
+        const box = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast toast-" + (type || "success");
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      /* Theme & Palette */
+      function applyTheme(t) {
+        const mode = t === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        safeStore.set(KEYS.THEME, mode);
+        document.querySelectorAll(".sa-theme-btn").forEach((b) => { b.innerHTML = GW_UI.icon(mode === "dark" ? "sun" : "moon", 16); });
+      }
+
+      function applyPalette(id) {
+        const valid = PORTAL_PALETTES.some((p) => p.id === id) ? id : "emerald";
+        document.documentElement.setAttribute("data-palette", valid);
+        safeStore.set(KEYS.PALETTE, valid);
+        const obj = PORTAL_PALETTES.find((p) => p.id === valid);
+        const pill = document.getElementById("activeThemePill");
+        if (pill && obj) pill.textContent = obj.name;
+      }
+
+      document.querySelectorAll(".sa-theme-btn").forEach((b) => b.addEventListener("click", () => {
+        applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+      }));
+
+      /* Login */
+      document.getElementById("btnSaDemoFill").addEventListener("click", () => {
+        document.getElementById("saEmailInput").value = "admin@grampweb.in";
+        document.getElementById("saPassInput").value = "admin123";
+        showToast("माहिती भरली.", "info");
+      });
+
+      document.getElementById("saLoginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const em = document.getElementById("saEmailInput").value.trim().toLowerCase();
+        const pw = document.getElementById("saPassInput").value;
+        if (em !== "admin@grampweb.in" || pw !== "admin123") {
+          showToast("ईमेल किंवा पासवर्ड चुकीचा आहे.", "error");
+          return;
+        }
+        safeStore.set(KEYS.SA_SESSION, JSON.stringify({ email: em, loggedAt: new Date().toISOString() }));
+        showToast("लॉगिन झाले.", "success");
+        openDashboard();
+      });
+
+      document.getElementById("btnSaLogout").addEventListener("click", async () => {
+        if (!(await GW_UI.confirm({ title: "लॉगआऊट", message: "Super Admin खात्यातून बाहेर पडायचे का?", cancelText: "नाही", okText: "होय, बाहेर पडा", danger: true }))) return;
+        safeStore.remove(KEYS.SA_SESSION);
+        if (window.GW_CLOUD) window.GW_CLOUD.signOutGoogle();
+        document.getElementById("saAppView").classList.add("hidden");
+        document.getElementById("saLoginView").classList.remove("hidden");
+      });
+
+      const admInstBtn = document.getElementById("btnInstallAdminApp");
+      const syncAdmInst = () => { if (admInstBtn && window.GW_UI) admInstBtn.classList.toggle("hidden", GW_UI.isStandalonePwaMode()); };
+      syncAdmInst();
+      window.addEventListener("gw-app-installed", () => { syncAdmInst(); showToast("Super Admin अ‍ॅप इन्स्टॉल झाले.", "success"); });
+      if (admInstBtn) admInstBtn.addEventListener("click", async () => {
+        const res = await GW_UI.triggerInstall("Super Admin अ‍ॅप इन्स्टॉल करा");
+        if (res === "ACCEPTED") { syncAdmInst(); showToast("अ‍ॅप इन्स्टॉल झाले.", "success"); }
+      });
+
+      /* Dashboard Render */
+      function renderPaletteCards() {
+        const sa = getSA();
+        const cur = sa.portalTheme || "emerald";
+        const grid = document.getElementById("saPaletteGrid");
+        grid.innerHTML = PORTAL_PALETTES.map((p) => `
+          <button type="button" class="palette-card ${cur === p.id ? "active" : ""}" data-pal="${p.id}">
+            <div class="palette-dots">
+              <span class="p-dot" style="background:${p.c1};"></span>
+              <span class="p-dot" style="background:${p.c2};"></span>
+              <span class="p-dot" style="background:${p.c3};"></span>
+            </div>
+            <div>${p.name}</div>
+            <small style="font-size:11px; color:var(--text-muted); font-weight:500;">${p.sub}</small>
+          </button>
+        `).join("");
+
+        grid.querySelectorAll(".palette-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            saveSA({ portalTheme: btn.dataset.pal });
+            applyPalette(btn.dataset.pal);
+            renderPaletteCards();
+            showToast("थीम बदलली.", "success");
+          });
+        });
+      }
+
+      function updateAccessRowVisuals() {
+        const shopOn = document.getElementById("chkShopAccess").checked;
+        const custOn = document.getElementById("chkCustAccess").checked;
+        const lockOn = document.getElementById("chkPrimaryLock").checked;
+
+        document.getElementById("shopAccessRow").className = "switch-row " + (shopOn ? "active-on" : "active-off");
+        document.getElementById("custAccessRow").className = "switch-row " + (custOn ? "active-on" : "active-off");
+
+        const pill = document.getElementById("accessSummaryPill");
+        pill.textContent = shopOn ? "दुकान सक्रिय" : "दुकान बंद (Suspended)";
+        pill.className = "pill " + (shopOn ? "pill-green" : "pill-red");
+
+        const kpiSt = document.getElementById("kpiShopStatus");
+        kpiSt.textContent = shopOn ? "चालू" : "बंद";
+        kpiSt.style.color = shopOn ? "var(--primary)" : "var(--danger)";
+
+        const lockPill = document.getElementById("primaryLockStatusPill");
+        lockPill.textContent = lockOn ? "लॉक" : "अनलॉक";
+        lockPill.className = "pill " + (lockOn ? "pill-red" : "pill-amber");
+      }
+
+      function renderSuperAdminDashboard() {
+        const sa = getSA();
+        const shop = getShop();
+        const sales = loadJson(KEYS.SALES, []).filter((s) => s.status !== "CANCELLED");
+        const prods = loadJson(KEYS.PRODUCTS, []);
+        const custs = loadJson(KEYS.CUSTOMERS, []);
+        const orders = loadJson(KEYS.ONLINE_ORDERS, []);
+
+        const totalSales = sales.reduce((sum, s) => sum + Number(s.grandTotal || 0), 0);
+        document.getElementById("saHdrShopSub").textContent = shop.shopName + " • " + shop.city;
+        document.getElementById("kpiTotalSales").textContent = formatINRShort(totalSales);
+        document.getElementById("kpiProdCust").textContent = `${prods.length} / ${custs.length}`;
+        document.getElementById("kpiOrders").textContent = orders.length;
+
+        // Access Control
+        document.getElementById("chkShopAccess").checked = !!sa.shopAccessEnabled;
+        document.getElementById("chkCustAccess").checked = !!sa.customerStoreEnabled;
+        document.getElementById("saPlanValidInput").value = sa.planValidUntil || "2027-12-31";
+        document.getElementById("saSuspendMsgInput").value = sa.suspendMessage || "";
+        document.getElementById("saSupportNameInput").value = sa.supportName || "";
+        document.getElementById("saSupportMobileInput").value = sa.supportMobile || "";
+        document.getElementById("saOwnerEmailInput").value = sa.ownerGoogleEmail || "";
+
+        // Theme Manager
+        document.getElementById("chkAllowThemeSwitch").checked = !!sa.allowShopThemeSwitch;
+        applyPalette(sa.portalTheme || "emerald");
+        renderPaletteCards();
+
+        // Locked Primary Shop Setup
+        document.getElementById("chkPrimaryLock").checked = !!sa.primarySetupLocked;
+        document.getElementById("saShopName").value = shop.shopName || "";
+        document.getElementById("saOwnerName").value = shop.ownerName || "";
+        document.getElementById("saShopMobile").value = shop.mobile || "";
+        document.getElementById("saShopCity").value = shop.city || "";
+        document.getElementById("saShopAddress").value = shop.address || "";
+        document.getElementById("saBillingType").value = shop.billingType || "GST";
+        document.getElementById("saGstin").value = shop.gstin || "";
+        document.getElementById("saFssai").value = shop.fssaiNo || "";
+        document.getElementById("saStoreUrl").value = shop.storeWebsiteUrl || "https://grampweb.in/grocery";
+        renderSaLogoPreview(shop.shopLogo || "");
+        document.getElementById("saInvoicePrefix").value = shop.invoicePrefix || "INV";
+        document.getElementById("saCurrentFY").value = shop.currentFY || "2026-27";
+        document.getElementById("saBillCredit").value = sa.billCreditLine || "design by Anil B Tormal (GrampWeb Solutions)";
+
+        updateAccessRowVisuals();
+        updateThemeRowVisual();
+      }
+
+      // Instant Toggle Handlers
+      ["chkShopAccess", "chkCustAccess", "chkPrimaryLock"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          saveSA({
+            shopAccessEnabled: document.getElementById("chkShopAccess").checked,
+            customerStoreEnabled: document.getElementById("chkCustAccess").checked,
+            primarySetupLocked: document.getElementById("chkPrimaryLock").checked
+          });
+          updateAccessRowVisuals();
+          showToast("बदल सेव्ह झाला.", "success");
+        });
+      });
+
+      let pendingSaLogo = "";
+      function renderSaLogoPreview(dataUrl) {
+        pendingSaLogo = dataUrl || "";
+        const box = document.getElementById("saLogoPreview");
+        const clr = document.getElementById("btnSaClearLogo");
+        if (pendingSaLogo) {
+          box.innerHTML = `<img src="${pendingSaLogo}" style="width:100%; height:100%; object-fit:contain; background:#fff;" />`;
+          clr.classList.remove("hidden");
+        } else {
+          box.innerHTML = GW_UI.icon("shop", 20);
+          clr.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("saLogoFile").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            const maxW = 280, maxH = 110;
+            let w = img.width, h = img.height;
+            const scale = Math.min(maxW / w, maxH / h, 1);
+            c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            const localLogo = c.toDataURL("image/png");
+            renderSaLogoPreview(localLogo);
+            if (window.GW_CLOUD && window.GW_CLOUD.isCloudinaryEnabled) {
+              showToast("लोगो Cloudinary वर अपलोड होत आहे...", "info");
+              window.GW_CLOUD.uploadToCloudinary(localLogo, "grampweb_logos").then((url) => {
+                if (url) { renderSaLogoPreview(url); showToast("लोगो सेव्ह झाला.", "success"); }
+              });
+            }
+            showToast("लोगो निवडला.", "info");
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById("btnSaClearLogo").addEventListener("click", () => {
+        document.getElementById("saLogoFile").value = "";
+        renderSaLogoPreview("");
+      });
+
+      function updateThemeRowVisual() {
+        const on = document.getElementById("chkAllowThemeSwitch").checked;
+        document.getElementById("themeSwitchRow").className = "switch-row " + (on ? "active-on" : "active-off");
+      }
+
+      document.getElementById("chkAllowThemeSwitch").addEventListener("change", () => {
+        saveSA({ allowShopThemeSwitch: document.getElementById("chkAllowThemeSwitch").checked });
+        updateThemeRowVisual();
+        showToast(document.getElementById("chkAllowThemeSwitch").checked
+          ? "थीम निवड सुरू झाली."
+          : "थीम लॉक झाली.", "info");
+      });
+
+      document.getElementById("btnForceLight").addEventListener("click", () => { applyTheme("light"); showToast("लाईट मोड लागू.", "info"); });
+      document.getElementById("btnForceDark").addEventListener("click", () => { applyTheme("dark"); showToast("डार्क मोड लागू.", "info"); });
+
+      function extendValidity(days) {
+        const inp = document.getElementById("saPlanValidInput");
+        const base = inp.value ? new Date(inp.value + "T00:00:00") : new Date();
+        base.setDate(base.getDate() + days);
+        inp.value = base.toISOString().split("T")[0];
+        saveSA({ planValidUntil: inp.value });
+        showToast(`वैधता ${days} दिवसांनी वाढवली.`, "success");
+      }
+      document.getElementById("btnExtend30").addEventListener("click", () => extendValidity(30));
+      document.getElementById("btnExtend365").addEventListener("click", () => extendValidity(365));
+
+      document.getElementById("btnSaveAccessControl").addEventListener("click", () => {
+        saveSA({
+          shopAccessEnabled: document.getElementById("chkShopAccess").checked,
+          customerStoreEnabled: document.getElementById("chkCustAccess").checked,
+          planValidUntil: document.getElementById("saPlanValidInput").value,
+          suspendMessage: document.getElementById("saSuspendMsgInput").value.trim(),
+          supportName: document.getElementById("saSupportNameInput").value.trim(),
+          supportMobile: document.getElementById("saSupportMobileInput").value.trim(),
+          ownerGoogleEmail: document.getElementById("saOwnerEmailInput").value.trim().toLowerCase()
+        });
+        updateAccessRowVisuals();
+        showToast("अ‍ॅक्सेस सेव्ह झाले.", "success");
+      });
+
+      document.getElementById("saPrimarySetupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const mobile = document.getElementById("saShopMobile").value.trim();
+        if (!/^[6-9]\d{9}$/.test(mobile)) { showToast("अचूक १० अंकी मोबाईल नंबर टाका.", "error"); return; }
+
+        const bType = document.getElementById("saBillingType").value;
+        const gstin = document.getElementById("saGstin").value.trim().toUpperCase();
+        if (bType === "GST" && gstin && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin)) {
+          showToast("अचूक १५ अंकी GSTIN नंबर टाका.", "error"); return;
+        }
+
+        saveShop({
+          shopName: document.getElementById("saShopName").value.trim(),
+          ownerName: document.getElementById("saOwnerName").value.trim(),
+          mobile,
+          city: document.getElementById("saShopCity").value.trim(),
+          address: document.getElementById("saShopAddress").value.trim(),
+          billingType: bType,
+          gstin: bType === "GST" ? gstin : "",
+          fssaiNo: document.getElementById("saFssai").value.trim(),
+          storeWebsiteUrl: document.getElementById("saStoreUrl").value.trim(),
+          shopLogo: pendingSaLogo,
+          invoicePrefix: document.getElementById("saInvoicePrefix").value.trim().toUpperCase() || "INV",
+          currentFY: document.getElementById("saCurrentFY").value.trim() || "2026-27"
+        });
+
+        saveSA({
+          primarySetupLocked: document.getElementById("chkPrimaryLock").checked,
+          billCreditLine: document.getElementById("saBillCredit").value.trim() || "design by Anil B Tormal (GrampWeb Solutions)"
+        });
+
+        renderSuperAdminDashboard();
+        showToast("प्राथमिक सेटअप सेव्ह झाली.", "success");
+      });
+
+      function openDashboard() {
+        document.getElementById("saLoginView").classList.add("hidden");
+        document.getElementById("saAppView").classList.remove("hidden");
+        renderSuperAdminDashboard();
+      }
+
+
+      /* Super Admin Google Login + Chrome->App Redirect + Cloud Sync */
+      function initSaCloudAndGoogleAuth() {
+        const cloud = window.GW_CLOUD;
+        if (!cloud) return;
+
+        if (cloud.isInAppWebView() || cloud.isStandalonePWA()) {
+          document.getElementById("saChromeNotice").classList.remove("hidden");
+        }
+        document.getElementById("btnSaOpenChromeLogin").addEventListener("click", () => {
+          cloud.openUrlInChrome("./auth-login.html?target=admin");
+        });
+
+        if (cloud.isCloudEnabled) {
+          document.getElementById("saLocalDemoWrap").classList.add("hidden");
+          document.getElementById("saGoogleHint").textContent =
+            "अधिकृत Super Admin Gmail ने लॉगिन करा.";
+
+          cloud.startRealtimeSync(
+            [KEYS.SUPER_ADMIN, KEYS.SHOP, KEYS.PRODUCTS, KEYS.CUSTOMERS, KEYS.SALES, KEYS.ONLINE_ORDERS],
+            () => {
+              if (!document.getElementById("saAppView").classList.contains("hidden")) renderSuperAdminDashboard();
+            }
+          );
+
+          cloud.watchGoogleAuth((user) => {
+            if (!user) return;
+            const allowed = cloud.getAuthorizedSuperAdmins();
+            if (!allowed.includes(user.email)) {
+              showToast(`हा Gmail (${user.email}) Super Admin साठी अधिकृत नाही!`, "error");
+              cloud.signOutGoogle();
+              return;
+            }
+            safeStore.set(KEYS.SA_SESSION, JSON.stringify({ email: user.email, name: user.displayName || "Super Admin", authProvider: "google" }));
+            if (location.search.includes("from=chrome_login")) {
+              history.replaceState(null, "", "./admin.html#dashboard");
+            }
+            if (document.getElementById("saAppView").classList.contains("hidden")) {
+              showToast("लॉगिन झाले.", "success");
+              openDashboard();
+            }
+          });
+        } else {
+          document.getElementById("saGoogleHint").textContent =
+            "सध्या टेस्टिंग मोड सुरू आहे. खालील Super Admin लॉगिन वापरा.";
+        }
+
+        document.getElementById("btnSaGoogleLogin").addEventListener("click", async () => {
+          if (!cloud.isCloudEnabled) {
+            showToast("Google Login साठी config.js मध्ये Firebase Config भरा.", "info");
+            return;
+          }
+          if (cloud.isInAppWebView()) {
+            cloud.openUrlInChrome("./auth-login.html?target=admin");
+            return;
+          }
+          try {
+            showToast("Google लॉगिन उघडत आहे...", "info");
+            await cloud.signInWithGoogle();
+          } catch (err) {
+            showToast("Google लॉगिन त्रुटी: " + (err.message || err.code || "पुन्हा प्रयत्न करा"), "error");
+          }
+        });
+      }
+
+      if (window.GW_CLOUD) initSaCloudAndGoogleAuth();
+      else window.addEventListener("gw-cloud-ready", initSaCloudAndGoogleAuth, { once: true });
+
+      /* Boot */
+      applyTheme(safeStore.get(KEYS.THEME) || "light");
+      applyPalette(getSA().portalTheme || "emerald");
+      if (safeStore.get(KEYS.SA_SESSION)) openDashboard();
+    })();
+  </script>
+</body>
+</html>
